@@ -1,4 +1,4 @@
-"""Smoke tests for H1 chunking, run on the parsed-format fixtures (PROJECT_PLAN.md §5.2 / §5.3 / §6.3)."""
+"""Tests for chunking, on the parsed-spec fixtures."""
 import json
 
 import pytest

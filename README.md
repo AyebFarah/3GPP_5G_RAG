@@ -48,13 +48,13 @@ pip install -r requirements.txt
 
 All commands run from the project root, inside `.venv`.
 
-**1. Parsing (T1)**: `Data/*.zip` → `artifacts/parsed/ts_23501.json`, `artifacts/parsed/ts_24501.json`
+**1. Parsing**: `Data/*.zip` → `artifacts/parsed/ts_23501.json`, `artifacts/parsed/ts_24501.json`
 
 ```bash
 python -m src.rag.parsing
 ```
 
-**2. Chunking (H1)**: parsed specs → `artifacts/chunks/chunks.jsonl` (5,051 chunks)
+**2. Chunking**: parsed specs → `artifacts/chunks/chunks.jsonl` (5,051 chunks)
 
 ```bash
 python -m src.rag.chunking
@@ -66,6 +66,23 @@ To regenerate the chunk sample used by the other modules:
 python -m src.rag.chunking --input tests/fixtures/parsed_sample_ts23501.json tests/fixtures/parsed_sample_ts24501.json --output tests/fixtures/chunks_sample.jsonl
 ```
 
+**3. Indexing**: chunks → `artifacts/index/` (Chroma vector database + BM25 index)
+
+```bash
+python -m src.rag.indexing
+```
+
+The first run downloads the embedding model (`BAAI/bge-base-en-v1.5`, ~440 MB) and embeds all chunks on the CPU.
+
+**4. Retrieval**: hybrid search (vector + BM25, fused with RRF). Each part can be switched off:
+
+```bash
+python -m src.rag.retrieval "What does cause #9 mean in 5GMM?"
+python -m src.rag.retrieval "What does cause #9 mean in 5GMM?" --no-hybrid --no-rerank --no-routing
+```
+
+From code: `from src.rag.retrieval import retrieve` then `retrieve(question, k=5, hybrid=True, rerank=True, routing=True)`. Routing and reranking are skipped (with a warning) until `src/rag/routing.py` and `src/rag/reranking.py` exist.
+
 **Tests**
 
 ```bash
@@ -75,7 +92,7 @@ python -m pytest
 ## Status
 
 - [x] Corpus downloaded (TS 23.501 V18.12.0, TS 24.501 V18.14.0)
-- [x] T1 Parsing (Farah): 1,062 + 1,331 sections, 54 + 541 tables
-- [x] H1 Chunking (Hanine): 1,772 + 3,279 chunks, all ≤ 350 words
-- [ ] T2 Test set + routing (Farah): sample test set done
-- [ ] H2 Indexing + hybrid retrieval (Hanine)
+- [x] Parsing: 1,062 + 1,331 sections, 54 + 541 tables
+- [x] Chunking: 1,772 + 3,279 chunks, all ≤ 350 words
+- [ ] Test set + routing
+- [x] Indexing + hybrid retrieval: 5,051 chunks indexed (bge-base-en-v1.5 + BM25)

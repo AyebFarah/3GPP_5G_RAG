@@ -1,7 +1,4 @@
-"""Shared settings. No paths, model names or magic numbers anywhere else.
-
-Shared file (see PROJECT_PLAN.md §7.2): change a value only after telling the other person.
-"""
+"""Shared settings: paths, corpus metadata and pipeline parameters."""
 from pathlib import Path
 
 # --- Paths -------------------------------------------------------------------
@@ -16,7 +13,6 @@ FIXTURES_DIR = ROOT / "tests" / "fixtures"
 # --- Corpus ------------------------------------------------------------------
 RELEASE = "Rel-18"
 
-# One entry per spec: zip file in Data/, and the metadata we attach to everything.
 SPECS = {
     "TS 23.501": {"zip": "23501-ic0.zip", "version": "18.12.0",
                   "out": "ts_23501.json", "skip_annex": "Annex R"},
@@ -25,12 +21,29 @@ SPECS = {
 }
 PARSED_FILES = [PARSED_DIR / meta["out"] for meta in SPECS.values()]
 
-# --- Chunking (PROJECT_PLAN.md §6.3) ----------------------------------------
+# --- Chunking ------------------------------------------------------------------
 CHUNKS_FILE = CHUNKS_DIR / "chunks.jsonl"
 CHUNK_MAX_WORDS = 350      # max words per chunk, header line included
 CHUNK_OVERLAP_WORDS = 50   # words repeated from the previous text chunk
 MIN_SECTION_WORDS = 5      # sections with less own content give no chunk
 
+# --- Indexing ------------------------------------------------------------------
+EMBEDDING_MODEL = "BAAI/bge-base-en-v1.5"
+EMBEDDING_DEVICE = "cpu"
+EMBEDDING_BATCH_SIZE = 32
+# Query prefix expected by bge v1.5 models.
+EMBEDDING_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+CHROMA_DIR = INDEX_DIR / "chroma"
+CHROMA_COLLECTION = "spec_chunks"
+BM25_FILE = INDEX_DIR / "bm25.pkl"
+INDEX_MANIFEST = INDEX_DIR / "manifest.json"
+BM25_K1 = 1.5
+BM25_B = 0.75
+
+# --- Retrieval -----------------------------------------------------------------
+TOP_K = 5                  # chunks returned by retrieve()
+CANDIDATES = 50            # chunks taken from each retriever, and given to the reranker
+RRF_K = 60                 # Reciprocal Rank Fusion constant
+
 # --- Generation --------------------------------------------------------------
-# Must be written exactly like this everywhere (brief + plan section 5.1).
 REFUSAL = "I could not find this information in the documents."
