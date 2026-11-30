@@ -1,4 +1,15 @@
+# Generated outputs (rebuilt locally with one command each)
+artifacts/
+
+# Environment, IDE and secrets
 .venv/
 .idea/
-artifacts/
+.env
+
+# Python
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Extracted specs (keep only the zips in Data/)
+*.docx

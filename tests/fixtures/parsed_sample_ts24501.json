@@ -1,0 +1,1134 @@
+{
+ "spec": "TS 24.501",
+ "release": "Rel-18",
+ "version": "18.14.0",
+ "source_file": "24501-ie0.docx",
+ "sections": [
+  {
+   "section": "8",
+   "title": "Message functional definitions and contents",
+   "level": 1,
+   "parent": "",
+   "order": 591,
+   "blocks": []
+  },
+  {
+   "section": "8.2",
+   "title": "5GS mobility management messages",
+   "level": 2,
+   "parent": "8",
+   "order": 593,
+   "blocks": []
+  },
+  {
+   "section": "8.2.6",
+   "title": "Registration request",
+   "level": 3,
+   "parent": "8.2",
+   "order": 613,
+   "blocks": []
+  },
+  {
+   "section": "8.2.6.35",
+   "title": "Paging restriction",
+   "level": 4,
+   "parent": "8.2.6",
+   "order": 648,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The UE shall include this IE if the Request type is set to \"NAS signalling connection release\" in the UE request type IE and the UE requests the network to restrict paging."
+    }
+   ]
+  },
+  {
+   "section": "8.2.6.35",
+   "title": "Service-level-AA container",
+   "level": 4,
+   "parent": "8.2.6",
+   "order": 649,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The UE shall include this IE if the UE supporting UAS services requests a registration for UAS services."
+    }
+   ]
+  },
+  {
+   "section": "9",
+   "title": "General message format and information elements coding",
+   "level": 1,
+   "parent": "",
+   "order": 1067,
+   "blocks": []
+  },
+  {
+   "section": "9.11",
+   "title": "Other information elements",
+   "level": 2,
+   "parent": "9",
+   "order": 1080,
+   "blocks": []
+  },
+  {
+   "section": "9.11.3",
+   "title": "5GS mobility management (5GMM) information elements",
+   "level": 3,
+   "parent": "9.11",
+   "order": 1105,
+   "blocks": []
+  },
+  {
+   "section": "9.11.3.2",
+   "title": "5GMM cause",
+   "level": 4,
+   "parent": "9.11.3",
+   "order": 1107,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The purpose of the 5GMM cause information element is to indicate the reason why a 5GMM request is rejected."
+    },
+    {
+     "type": "paragraph",
+     "text": "The 5GMM cause information element is coded as shown in figure 9.11.3.2.1 and table 9.11.3.2.1."
+    },
+    {
+     "type": "paragraph",
+     "text": "The 5GMM cause is a type 3 information element with length of 2 octets."
+    },
+    {
+     "type": "table",
+     "caption": "Figure 9.11.3.2.1: 5GMM cause information element",
+     "rows": [
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1",
+       ""
+      ],
+      [
+       "5GMM cause IEI",
+       "octet 1"
+      ],
+      [
+       "Cause value",
+       "octet 2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Table 9.11.3.2.1: 5GMM cause information element",
+     "rows": [
+      [
+       "Cause value (octet 2)"
+      ],
+      [
+       ""
+      ],
+      [
+       "Bits"
+      ],
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1",
+       "",
+       ""
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "",
+       "Illegal UE"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "",
+       "PEI not accepted"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "",
+       "Illegal ME"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "",
+       "5GS services not allowed"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "",
+       "UE identity cannot be derived by the network"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "",
+       "Implicitly de-registered"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "",
+       "PLMN not allowed"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "",
+       "Tracking area not allowed"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "",
+       "Roaming not allowed in this tracking area"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "",
+       "No suitable cells in tracking area"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0",
+       "",
+       "MAC failure"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "1",
+       "",
+       "Synch failure"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "",
+       "Congestion"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1",
+       "",
+       "UE security capabilities mismatch"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "",
+       "Security mode rejected, unspecified"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0",
+       "",
+       "Non-5G authentication unacceptable"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "",
+       "N1 mode not allowed"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "",
+       "Restricted service area"
+      ],
+      [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "",
+       "Redirection to EPC required"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "",
+       "IAB-node operation not authorized"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "",
+       "LADN not available"
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "",
+       "No network slices available"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "",
+       "Maximum number of PDU sessions reached"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "",
+       "Insufficient resources for specific slice and DNN"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "",
+       "Insufficient resources for specific slice"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "",
+       "ngKSI already in use"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "",
+       "Non-3GPP access to 5GCN not allowed"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "",
+       "Serving network not authorized"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "",
+       "Temporarily not authorized for this SNPN"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "",
+       "Permanently not authorized for this SNPN"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "",
+       "Not authorized for this CAG or authorized for CAG cells only"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "",
+       "Wireline access area not allowed"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "0",
+       "",
+       "PLMN not allowed to operate at the present UE location"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "",
+       "UAS services not allowed"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "",
+       "Disaster roaming for the determined PLMN with disaster condition not allowed"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "",
+       "Selected N3IWF is not compatible with the allowed NSSAI"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "",
+       "Selected TNGF is not compatible with the allowed NSSAI"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0",
+       "",
+       "Payload was not forwarded"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "",
+       "DNN not supported or not subscribed in the slice"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "",
+       "Insufficient user-plane resources for the PDU session"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1",
+       "0",
+       "1",
+       "",
+       "Onboarding services terminated"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0",
+       "",
+       "User plane positioning not authorized"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "",
+       "Semantically incorrect message"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "",
+       "Invalid mandatory information"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1",
+       "",
+       "Message type non-existent or not implemented"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0",
+       "",
+       "Message type not compatible with the protocol state"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "",
+       "Information element non-existent or not implemented"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "0",
+       "",
+       "Conditional IE error"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1",
+       "",
+       "Message not compatible with the protocol state"
+      ],
+      [
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "",
+       "Protocol error, unspecified"
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Any other value received by the mobile station shall be treated as 0110 1111, \"protocol error, unspecified\". Any other value received by the network shall be treated as 0110 1111, \"protocol error, unspecified\"."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "section": "10",
+   "title": "List of system parameters",
+   "level": 1,
+   "parent": "",
+   "order": 1259,
+   "blocks": []
+  },
+  {
+   "section": "10.2",
+   "title": "Timers of 5GS mobility management",
+   "level": 2,
+   "parent": "10",
+   "order": 1261,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Timers of 5GS mobility management are shown in table 10.2.1 and table 10.2.2."
+    },
+    {
+     "type": "note",
+     "text": "NOTE:\tTimers T3324, T3346, T3245 and T3247 are defined in 3GPP TS 24.008 [12]. Timers T3444, T3445, T3447 and T3448 are defined in 3GPP TS 24.301 [15]."
+    },
+    {
+     "type": "table",
+     "caption": "Table 10.2.1: Timers of 5GS mobility management – UE side",
+     "rows": [
+      [
+       "TIMER NUM.",
+       "TIMER VALUE",
+       "STATE",
+       "CAUSE OF START",
+       "NORMAL STOP",
+       "ON EXPIRY"
+      ],
+      [
+       "T3502",
+       "Default 12 min. NOTE 1",
+       "5GMM-DEREGISTERED 5GMM-REGISTERED",
+       "At registration failure and the attempt counter is equal to 5",
+       "Transmission of REGISTRATION REQUEST message",
+       "Initiation of the registration procedure, if still required"
+      ],
+      [
+       "T3510",
+       "15s NOTE 7 NOTE 8 In WB-N1/CE mode, 85s For access via a satellite NG-RAN cell, 27s NOTE 12",
+       "5GMM-REGISTERED-INITIATED",
+       "Transmission of REGISTRATION REQUEST message",
+       "REGISTRATION ACCEPT message received or REGISTRATION REJECT message received",
+       "Start T3511 or T3502 as specified in clause 5.5.1.2.7 if T3510 expired during registration procedure for initial registration. Start T3511 or T3502 as specified in clause 5.5.1.3.7 if T3510 expired during the registration procedure for mobility and periodic registration update"
+      ],
+      [
+       "T3511",
+       "10s",
+       "5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION 5GMM-REGISTERED.ATTEMPTING-REGISTRATION-UPDATE 5GMM-REGISTERED.NORMAL-SERVICE or 5GMM-REGISTERED.NON-ALLOWED-SERVICE",
+       "At registration failure due to lower layer failure, T3510 timeout or registration rejected with other 5GMM cause values than those treated in clause 5.5.1.2.5 for initial registration or clause 5.5.1.3.5 for mobility and periodic registration",
+       "Transmission of REGISTRATION REQUEST message 5GMM-CONNECTED mode entered (NOTE 5)",
+       "Retransmission of the REGISTRATION REQUEST message, if still required"
+      ],
+      [
+       "T3512",
+       "Default 54 min NOTE 1 NOTE 2",
+       "5GMM-REGISTERED",
+       "In 5GMM-REGISTERED, when 5GMM-CONNECTED mode is left and if the NW does not indicate support for strictly periodic registration timer as specified in clause 5.3.7. If the network indicates support for strictly periodic registration timer, T3512 is started after the successful completion of registration update procedure. T3512 is restarted if it expires in 5GMM-CONNECTED mode as specified in clause 5.3.7.",
+       "When entering state 5GMM-DEREGISTERED When entering 5GMM-CONNECTED mode if the NW does not indicate support for strictly periodic registration timer as specified in clause 5.3.7.",
+       "In 5GMM-IDLE mode, Initiation of the periodic registration procedure if the UE is not registered for emergency services. In 5GMM-CONNECTED mode, restart the timer T3512. Locally deregister if the UE is registered for emergency services"
+      ],
+      [
+       "T3516",
+       "30s NOTE 7 NOTE 8 In WB-N1/CE mode, 48s For access via a satellite NG-RAN cell, 35s NOTE 12",
+       "5GMM-REGISTERED-INITIATED 5GMM-REGISTERED 5GMM-DEREGISTERED-INITIATED 5GMM-SERVICE-REQUEST-INITIATED",
+       "RAND and RES* stored as a result of an 5G authentication challenge",
+       "SECURITY MODE COMMAND message received SERVICE REJECT message received REGISTRATION ACCEPT message received AUTHENTICATION REJECT message received AUTHENTICATION FAILURE message sent 5GMM-DEREGISTERED, 5GMM-NULL or 5GMM-IDLE mode entered",
+       "Delete the stored RAND and RES*"
+      ],
+      [
+       "T3517",
+       "(a)\t5s for case h) in clause 5.6.1.1; or (b) 15s for cases other than h) in clause 5.6.1.1 NOTE 7 NOTE 8 NOTE 10 In WB-N1/CE mode, 61s For access via a satellite NG-RAN cell, 27s NOTE 12",
+       "5GMM-SERVICE-REQUEST-INITIATED",
+       "Transmission of SERVICE REQUEST message, or CONTROL PLANE SERVICE REQUEST message",
+       "(a)\tIndication from the lower layers that the UE has changed to S1 mode or E-UTRA connected to 5GCN for case h) in clause 5.6.1.1; or (b)\tSERVICE ACCEPT message received, or SERVICE REJECT message received for cases other than h) in clause 5.6.1.1 see clause 5.6.1.4.2",
+       "Abort the procedure"
+      ],
+      [
+       "T3519",
+       "60s NOTE 7 NOTE 8 In WB-N1/CE mode, 90s For access via a satellite NG-RAN cell, 65s",
+       "5GMM-REGISTERED-INITIATED 5GMM-REGISTERED 5GMM-DEREGISTERED-INITIATED 5GMM-SERVICE-REQUEST-INITIATED (NOTE 6)",
+       "Transmission of IDENTITY RESPONSE message, REGISTRATION REQUEST message, or DEREGISTRATION REQUEST message with freshly generated SUCI",
+       "REGISTRATION ACCEPT message with new 5G-GUTI received CONFIGURATION UPDATE COMMAND message with new 5G-GUTI received DEREGISTRATION ACCEPT message",
+       "Delete stored SUCI"
+      ],
+      [
+       "T3520",
+       "15s NOTE 7 NOTE 8 In WB-N1/CE mode, 33s For access via a satellite NG-RAN cell, 20s NOTE 12",
+       "5GMM-REGISTERED-INITIATED 5GMM-REGISTERED 5GMM-DEREGISTERED-INITIATED 5GMM-SERVICE-REQUEST-INITIATED",
+       "Transmission of AUTHENTICATION FAILURE message with any of the 5GMM cause #20, #21, #26 or #71 Transmission of AUTHENTICATION RESPONSE message with an EAP-response message after detection of an error as described in clause 5.4.1.2.2.4",
+       "AUTHENTICATION REQUEST message received or AUTHENTICATION REJECT message received or SECURITY MODE COMMAND message received when entering 5GMM-IDLE mode indication of transmission failure of AUTHENTICATION FAILURE message from lower layers",
+       "On first expiry during a 5G AKA based primary authentication and key agreement procedure, the UE should consider the network as false and follow item g of clause 5.4.1.3.7, if the UE is not registered for emergency services. On first expiry during a 5G AKA based primary authentication and key agreement procedure, the UE will follow clause 5.4.1.3.7 under \"For items c, d, e and f:\", if the UE is registered for emergency services. On first expiry during an EAP based primary authentication and key agreement procedure, the UE should consider the network as false and follow item e of clause 5.4.1.2.4.5, if the UE is not registered for emergency services. On first expiry during an EAP based primary authentication and key agreement procedure, the UE will follow clause 5.4.1.2.4.5 under \"For item e:\", if the UE is registered for emergency services"
+      ],
+      [
+       "T3521",
+       "15s NOTE 7 NOTE 8 In WB-N1/CE mode, 45s For access via a satellite NG-RAN cell, 27s NOTE 12",
+       "5GMM-DEREGISTERED-INITIATED",
+       "Transmission of DEREGISTRATION REQUEST message when de-registration procedure is not due to a \"switch off\"",
+       "DEREGISTRATION ACCEPT message received",
+       "Retransmission of DEREGISTRATION REQUEST message"
+      ],
+      [
+       "T3525",
+       "Default 60s NOTE 3 NOTE 7 NOTE 8 In WB-N1/CE mode, default 120s For access via a satellite NG-RAN cell, default 72s NOTE 12",
+       "5GMM-REGISTERED.NORMAL-SERVICE or 5GMM-REGISTERED.NON-ALLOWED-SERVICE",
+       "T3517 expires and service request attempt counter is greater than or equal to 5",
+       "When entering state other than 5GMM-REGISTERED.NORMAL-SERVICE state or 5GMM-REGISTERED.NON-ALLOWED-SERVICE, or UE camped on a new PLMN other than the PLMN on which timer started, or User-plane resources established with the network",
+       "The UE may initiate service request procedure"
+      ],
+      [
+       "T3540",
+       "10s NOTE 7 (applicable to case f) in clause 5.3.1.3) NOTE 8 In WB-N1/CE mode, 34s (applicable to case f) in clause 5.3.1.3) NOTE 11 For access via a satellite NG-RAN cell, default 22s (applicable to case f) in clause 5.3.1.3) NOTE 12",
+       "5GMM-DEREGISTERED 5GMM-REGISTERED",
+       "REGISTRATION REJECT message or DEREGISTRATION REQUEST message received with any of the 5GMM cause #3, #6, #7, #11, #12, #13, #15, #27, #31, #36, #62, #72, #73, #74, #75, #76 or #78 SERVICE REJECT message received with any of the 5GMM cause #3, #6, #7, #11, #12, #13, #15, #27, #36, #72, #73, #74, #75, #76 or #78. REGISTRATION ACCEPT message received as described in clause 5.3.1.3 case b) and case h) SERVICE ACCEPT message received as described in clause 5.3.1.3 case f) AUTHENTICATION REJECT message received DEREGISTRATION ACCEPT message received as described in clause 5.3.1.3 case k)",
+       "N1 NAS signalling connection released PDU sessions have been set up except for the case the UE has set Request type to \"NAS signalling connection release\" in the UE request type IE in the REGISTRATION REQUEST message as described in clause 5.3.1.3 case b) Other use cases see clause 5.3.1.3",
+       "Release the NAS signalling connection for the cases a), a1), b), c), d), e), f), g), h), i), j), k), l) as described in clause 5.3.1.3"
+      ],
+      [
+       "",
+       "",
+       "5GMM-REGISTERED",
+       "CONFIGURATION UPDATE COMMAND message received as described in clause 5.3.1.3 case e) and h) SERVICE ACCEPT message received as described in clause 5.3.1.3 case i)",
+       "N1 NAS signalling connection released Other use cases see clause 5.3.1.3",
+       "Release the NAS signalling connection for the case e) as described in clause 5.3.1.3 and perform a new registration procedure as described in clause 5.5.1.3.2 Release the NAS signalling connection for the case h) and i) as described in clause 5.3.1.3"
+      ],
+      [
+       "",
+       "",
+       "5GMM-DEREGISTERED 5GMM-DEREGISTERED.NORMAL-SERVICE 5GMM-REGISTERED.NON-ALLOWED-SERVICE",
+       "REGISTRATION REJECT message received with the 5GMM cause #9 or #10 SERVICE REJECT message received with the 5GMM cause #9, #10 or #28",
+       "",
+       "Release the NAS signalling connection for the cases c) and d) as described in clause 5.3.1.3 and initiation of the registration procedure as specified in clause 5.5.1.2.2 or 5.5.1.3.2"
+      ],
+      [
+       "Non-3GPP de-registration timer",
+       "Default 54 min. NOTE 1 NOTE 2 NOTE 4",
+       "All 5GMM state over non-3GPP access except 5GMM-DEREGISTERED over non-3GPP access",
+       "Entering 5GMM-IDLE mode over non-3GPP access",
+       "N1 NAS signalling connection over non-3GPP access established or when entering state 5GMM-DEREGISTERED over non-3GPP access",
+       "Implicitly de-register the UE for non-3GPP access on 1st expiry"
+      ],
+      [
+       "T3526",
+       "NOTE 9",
+       "5GMM-DEREGISTERED 5GMM-REGISTERED",
+       "Rejected S-NSSAI with rejection cause \"S-NSSAI not available due to maximum number of UEs reached\" received.",
+       "Associated S-NSSAI in the rejected NSSAI for the maximum number of UEs reached as specified in clause 4.6.2.2 deleted.",
+       "Remove the S-NSSAI in the rejected NSSAI for the maximum number of UEs reached associated with the T3526 timer."
+      ],
+      [
+       "T3527",
+       "15s",
+       "5GMM-REGISTERED.NORMAL-SERVICE",
+       "Transmission of RELAY KEY REQUEST message Transmission of RELAY AUTHENTICATION RESPONSE message",
+       "RELAY KEY REJECT message received or RELAY AUTHENTICATION REQUEST message received or RELAY KEY ACCEPT message received",
+       "Retransmission of RELAY KEY REQUEST message"
+      ],
+      [
+       "NOTE 1:\tThe value of this timer is provided by the network operator during the registration procedure. NOTE 2:\tThe default value of this timer is used if the network does not indicate a value in the REGISTRATION ACCEPT message and the UE does not have a stored value for this timer. NOTE 3:\tThe value of this timer is UE implementation specific, with a minimum value of 60 seconds if not in NB-N1 mode and if not in WB-N1/CE mode. NOTE 4:\tIf the T3346 value received in the mobility management messages is greater than the value of the non-3GPP de-registration timer, the UE sets the non-3GPP de-registration timer value to be 4 minutes greater than the value of timer T3346. NOTE 5:\tThe conditions for which this applies are described in clause 5.5.1.3.7. NOTE 6:\tThe conditions for which this applies to the 5GMM-SERVICE-REQUEST-INITIATED state are described in clause 5.4.1.3.7 case c) and case d). NOTE 7:\tIn NB-N1 mode, the timer value shall be calculated as described in clause 4.17. NOTE 8:\tIn WB-N1 mode, if the UE supports CE mode B and operates in either CE mode A or CE mode B, then the timer value is as described in this table for the case of WB-N1/CE mode (see clause 4.19). NOTE 9:\tThe value of this timer is provided by the network operator during the registration procedure or the generic UE configuration update procedure along with the rejected S-NSSAI with rejection cause \"S-NSSAI not available due to maximum number of UEs reached\". The default value of this timer is implementation specific with a minimum value of 12 minutes and used if the network does not provide a value in the REGISTRATION ACCEPT message, the REGISTRATION REJECT message, or the CONFIGURATION UPDATE COMMAND message along with the rejected S-NSSAI with rejection cause \"S-NSSAI not available due to maximum number of UEs reached\". NOTE 10:\tBased on implementation, the timer may be set to a value between 250ms and 15s when the MUSIM UE indicates \"NAS signalling connection release\" in the UE request type IE of the SERVICE REQUEST message or CONTROL PLANE SERVICE REQUEST message. NOTE 11:\tBased on implementation, the timer may be set to a value between 250ms and 10s when the MUSIM UE not in NB-N1 mode or WB-N1 mode indicated \"NAS signalling connection release\" or \"Rejection of paging\" in the UE request type IE of the SERVICE REQUEST message or CONTROL PLANE SERVICE REQUEST message; or indicated \"NAS signalling connection release\" in the UE request type IE of the REGISTRATION REQUEST message. NOTE 12:\tIn satellite NG-RAN access, this value shall be selected when satellite NG-RAN RAT type is NR(MEO) or NR(GEO)."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Table 10.2.2: Timers of 5GS mobility management – AMF side",
+     "rows": [
+      [
+       "TIMER NUM.",
+       "TIMER VALUE",
+       "STATE",
+       "CAUSE OF START",
+       "NORMAL STOP",
+       "ON EXPIRY"
+      ],
+      [
+       "T3513 NOTE 7 NOTE 9",
+       "NOTE 4",
+       "5GMM-REGISTERED",
+       "Paging procedure initiated",
+       "Paging procedure completed as specified in clause 5.6.2.2.1",
+       "Network dependent"
+      ],
+      [
+       "T3522 NOTE 6 NOTE 8",
+       "6s In WB-N1/CE mode, 24s For access via a satellite NG-RAN cell, 11s NOTE 12",
+       "5GMM-DEREGISTERED-INITIATED",
+       "Transmission of DEREGISTRATION REQUEST message",
+       "DEREGISTRATION ACCEPT message received",
+       "Retransmission of DEREGISTRATION REQUEST message"
+      ],
+      [
+       "T3550 NOTE 6 NOTE 8",
+       "6s In WB-N1/CE mode, 18s For access via a satellite NG-RAN cell, 11s NOTE 12",
+       "5GMM-COMMON-PROCEDURE-INITIATED",
+       "Transmission of REGISTRATION ACCEPT message as specified in clause 5.5.1.2.4 and 5.5.1.3.4",
+       "REGISTRATION COMPLETE message received",
+       "Retransmission of REGISTRATION ACCEPT message"
+      ],
+      [
+       "T3555 NOTE 6 NOTE 8",
+       "6s In WB-N1/CE mode, 24s For access via a satellite NG-RAN cell, 11s NOTE 12",
+       "5GMM-REGISTERED",
+       "Transmission of CONFIGURATION UPDATE COMMAND message with \"acknowledgement requested\" set in the Acknowledgement bit of the Configuration update indication IE",
+       "CONFIGURATION UPDATE COMPLETE message received",
+       "Retransmission of CONFIGURATION UPDATE COMMAND message"
+      ],
+      [
+       "T3560 NOTE 6 NOTE 8",
+       "6s In WB-N1/CE mode, 24s For access via a satellite NG-RAN cell, 11s",
+       "5GMM-COMMON-PROCEDURE-INITIATED",
+       "Transmission of AUTHENTICATION REQUEST message Transmission of SECURITY MODE COMMAND message",
+       "AUTHENTICATION RESPONSE message received AUTHENTICATION FAILURE message received SECURITY MODE COMPLETE message received SECURITY MODE REJECT message received",
+       "Retransmission of AUTHENTICATION REQUEST message or SECURITY MODE COMMAND message"
+      ],
+      [
+       "T3565 NOTE 6 NOTE 8",
+       "6s In WB-N1/CE mode, 24s For access via a satellite NG-RAN cell, 11s NOTE 12",
+       "5GMM-REGISTERED",
+       "Transmission of NOTIFICATION message",
+       "SERVICE REQUEST message received CONTROL PLANE SERVICE REQUEST message received NOTIFICATION RESPONSE message received REGISTRATION REQUEST Message received DEREGISTRATION REQUEST message received NGAP UE context resume request message as specified in 3GPP TS 38.413 [31] received",
+       "Retransmission of NOTIFICATION message"
+      ],
+      [
+       "T3570 NOTE 6 NOTE 8",
+       "6s In WB-N1/CE mode, 24s For access via a satellite NG-RAN cell, 11s NOTE 12",
+       "5GMM-COMMON-PROCEDURE-INITIATED",
+       "Transmission of IDENTITY REQUEST message",
+       "IDENTITY RESPONSE message received",
+       "Retransmission of IDENTITY REQUEST message"
+      ],
+      [
+       "T3575 NOTE 6 NOTE 8",
+       "15s In WB-N1/CE mode, 60s For access via a satellite NG-RAN cell, 27s NOTE 12",
+       "5GMM-REGISTERED",
+       "Transmission of NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND message",
+       "NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE message received",
+       "Retransmission of NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND message"
+      ],
+      [
+       "Active timer",
+       "NOTE 10",
+       "All except 5GMM-DEREGISTERED",
+       "Entering 5GMM-IDLE mode after indicating MICO mode activation to the UE with an active timer value.",
+       "N1 NAS signalling connection established",
+       "Activate MICO mode for the UE."
+      ],
+      [
+       "Implicit de-registration timer",
+       "NOTE 2",
+       "All except 5GMM-DEREGISTERED",
+       "The mobile reachable timer expires while the network is in 5GMM-IDLE mode Entering 5GMM-IDLE mode over 3GPP access if the MICO mode is activated and strictly periodic monitoring timer is not running The strictly periodic monitoring timer expires while the network is in 5GMM-IDLE mode",
+       "N1 NAS signalling connection established",
+       "Implicitly de-register the UE on 1st expiry"
+      ],
+      [
+       "Mobile reachable timer",
+       "NOTE 1",
+       "All except 5GMM-DEREGISTERED",
+       "Entering 5GMM-IDLE mode",
+       "N1 NAS signalling connection established",
+       "Network dependent, but typically paging is halted on 1st expiry, and start implicit de-registration timer, if the UE is not registered for emergency services. Implicitly de-register the UE which is registered for emergency services"
+      ],
+      [
+       "Non-3GPP implicit de-registration timer",
+       "NOTE 3",
+       "All except 5GMM-DEREGISTERED",
+       "Entering 5GMM-IDLE mode over non-3GPP access",
+       "N1 NAS signalling connection over non-3GPP access established",
+       "Implicitly de-register the UE for non-3GPP access on 1s expiry"
+      ],
+      [
+       "Strictly periodic monitoring timer",
+       "NOTE 5",
+       "All except 5GMM-DEREGISTERED",
+       "At the successful completion of registration update procedure if strictly periodic registration timer indication is supported as specified in clause 5.3.7.",
+       "Entering 5GMM-DEREGISTERED.",
+       "In 5GMM-IDLE mode, start implicit de-registration timer as specified in clause 5.3.7. In 5GMM-CONNECTED mode, Strictly periodic monitoring timer is started again as specified in clause 5.3.7."
+      ],
+      [
+       "Implementation specific timer for onboarding services",
+       "NOTE 11",
+       "5GMM-REGISTERED",
+       "At the successful completion of initial registration for onboarding services in SNPN or initial registration for the UE which the subscription is only for configuration of SNPN subscription parameters in PLMN via the user plane or successful completion of registration procedure for mobility and periodic registration update if the implementation specific timer for onboarding services is not running and: - the UE is registered for onboarding services in SNPN; or - the UE's subscription only allows for configuration of SNPN subscription parameters in PLMN via the user plane.",
+       "DEREGISTRATION REQUEST message received.",
+       "Network-initiated de-registration procedure performed"
+      ],
+      [
+       "NOTE 1:\tThe default value of this timer is 4 minutes greater than the value of timer T3512. If the UE is registered for emergency services, the value of this timer is set equal to the value of timer T3512. If the T3346 value provided in the mobility management messages is greater than the value of the timer T3512, the AMF sets the mobile reachable timer and the implicit de-registration timer such that the sum of the timer values is greater than the value of timer T3346. NOTE 2:\tThe value of this timer is network dependent. If MICO is activated, the default value of this timer is 4 minutes greater than the value of timer T3512. NOTE 3:\tThe value of this timer is network dependent. The default value of this timer is 4 minutes greater than the non-3GPP de-registration timer. If the T3346 value provided in the mobility management messages is greater than the value of the non-3GPP de-registration timer, the AMF sets the non-3GPP implicit de-registration timer value to be 8 minutes greater than the value of timer T3346. NOTE 4:\tThe value of this timer is network dependent. NOTE 5:\tThe value of this timer is the same as the value of timer T3512. NOTE 6:\tIn NB-N1 mode, the timer value shall be calculated as described in clause 4.17. NOTE 7:\tIn NB-N1 mode, the timer value shall be calculated by using an NAS timer value which is network dependent. NOTE 8:\tIn WB-N1 mode, if the UE supports CE mode B and operates in either CE mode A or CE mode B, then the timer value is as described in this table for the case of WB-N1/CE mode (see clause 4.19). NOTE 9:\tIn WB-N1 mode, if the UE supports CE mode B, then the timer value shall be calculated by using an NAS timer value which value is network dependent. NOTE 10:\tIf the AMF includes timer T3324 in the REGISTRATION ACCEPT message and if the UE is not registered for emergency services, the value of this timer is equal to the value of timer T3324. NOTE 11:\tThe value of this timer needs to be large enough to allow a UE to complete the configuration of one or more entries of the \"list of subscriber data\" and considering that configuration of SNPN subscription parameters in PLMN via the user plane or onboarding services in SNPN involves third party entities outside of the operator's network. NOTE 12:\tIn satellite NG-RAN access, this value shall be selected when satellite NG-RAN RAT type is NR(MEO) or NR(GEO)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Annex A",
+   "title": "Cause values for 5GS mobility management",
+   "level": 1,
+   "parent": "",
+   "order": 1263,
+   "blocks": []
+  },
+  {
+   "section": "A.1",
+   "title": "Causes related to UE identification",
+   "level": 2,
+   "parent": "Annex A",
+   "order": 1264,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Cause #3 – Illegal UE"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "This 5GMM cause is sent to the UE when the network refuses service to the UE either because an identity of the UE is not acceptable to the network or because the UE does not pass the authentication check."
+    },
+    {
+     "type": "paragraph",
+     "text": "Cause #6 – Illegal ME"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "This 5GMM cause is sent to the UE if the ME used is not acceptable to the network, e.g. on the prohibited list."
+    },
+    {
+     "type": "paragraph",
+     "text": "Cause #9 – UE identity cannot be derived by the network."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "This 5GMM cause is sent to the UE when the network cannot derive the UE's identity from the 5G-GUTI or 5G-S-TMSI because of e.g. no matching identity/context in the network, failure to validate the UE's identity due to integrity check failure of the received message."
+    },
+    {
+     "type": "paragraph",
+     "text": "Cause #10 – Implicitly de-registered"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "This 5GMM cause is sent to the UE either if the network has implicitly de-registered the UE, e.g. after the implicit de-registration timer has expired, or if the 5GMM context data related to the subscription does not exist in the AMF e.g. because of a AMF restart, or because of a registration request for mobility or registration update is routed to a new AMF."
+    }
+   ]
+  }
+ ]
+}
