@@ -1,0 +1,291 @@
+{
+ "spec": "TS 23.501",
+ "release": "Rel-18",
+ "version": "18.12.0",
+ "source_file": "23501-ic0.docx",
+ "sections": [
+  {
+   "section": "6",
+   "title": "Network Functions",
+   "level": 1,
+   "parent": "",
+   "order": 833,
+   "blocks": []
+  },
+  {
+   "section": "6.2",
+   "title": "Network Function Functional description",
+   "level": 2,
+   "parent": "6",
+   "order": 835,
+   "blocks": []
+  },
+  {
+   "section": "6.2.1",
+   "title": "AMF",
+   "level": 3,
+   "parent": "6.2",
+   "order": 836,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The Access and Mobility Management function (AMF) includes the following functionality. Some or all of the AMF functionalities may be supported in a single instance of an AMF:"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tTermination of RAN CP interface (N2)."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tTermination of NAS (N1), NAS ciphering and integrity protection."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tRegistration management."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tConnection management."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tReachability management."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tMobility Management."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tLawful intercept (for AMF events and interface to LI System)."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tProvide transport for SM messages between UE and SMF."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tTransparent proxy for routing SM messages."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tAccess Authentication."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tAccess Authorization."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tProvide transport for SMS messages between UE and SMSF."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSecurity Anchor Functionality (SEAF) as specified in TS 33.501 [29]."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tLocation Services management for regulatory services."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tProvide transport for Location Services messages between UE and LMF as well as between RAN and LMF."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tEPS Bearer ID allocation for interworking with EPS."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tUE mobility event notification."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tS-NSSAIs per TA mapping notification."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for Control Plane CIoT 5GS Optimisation."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for User Plane CIoT 5GS Optimisation."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for restriction of use of Enhanced Coverage."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tProvisioning of external parameters (Expected UE Behaviour parameters or Network Configuration parameters)."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for Network Slice-Specific Authentication and Authorization."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for charging."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tControlling the 5G access stratum-based time distribution based on UE's subscription data."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tControlling the gNB's time synchronization status reporting and subscription."
+    },
+    {
+     "type": "note",
+     "text": "NOTE 1:\tRegardless of the number of Network functions, there is only one NAS interface instance per access network between the UE and the CN, terminated at one of the Network functions that implements at least NAS security and Mobility Management."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may include the following functionality to support non-3GPP access networks:"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport of N2 interface with N3IWF/TNGF. Over this interface, some information (e.g. 3GPP Cell Identification) and procedures (e.g. Handover related) defined over 3GPP access may not apply and non-3GPP access specific information may be applied that do not apply to 3GPP accesses."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport of NAS signalling with a UE over N3IWF/TNGF. Some procedures supported by NAS signalling over 3GPP access may be not applicable to untrusted non-3GPP (e.g. Paging) access."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport of authentication of UEs connected over N3IWF/TNGF."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tManagement of mobility, authentication and separate security context state(s) of a UE connected via a non-3GPP access or connected via a 3GPP access and a non-3GPP access simultaneously."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport as described in clause 5.3.2.3 a co-ordinated RM management context valid over a 3GPP access and a Non 3GPP access."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport as described in clause 5.3.3.4 dedicated CM management contexts for the UE for connectivity over non-3GPP access."
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tDetermine whether the serving N3IWF/TNGF is appropriate based on the slices supported by the N3IWFs/TNGFs as specified in clause 6.3.6 and clause 6.3.12 respectively."
+    },
+    {
+     "type": "note",
+     "text": "NOTE 2:\tNot all of the functionalities are required to be supported in an instance of a Network Slice."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may include policy related functionalities as described in clause 6.2.8 of TS 23.503 [45]."
+    },
+    {
+     "type": "paragraph",
+     "text": "The AMF uses the N14 interface for AMF re-allocation and AMF to AMF information transfer. This interface may be either intra-PLMN or inter-PLMN (e.g. in the case of inter-PLMN mobility)."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionality of the AMF described above, the AMF may include the following functionality to support monitoring in roaming scenarios:"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tNormalization of reports according to roaming agreements between VPLMN and HPLMN (e.g. change the location granularity in a report from cell level to a level that is appropriate for the HPLMN); and"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tGeneration of charging/accounting information for Monitoring Event Reports that are sent to the HPLMN."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionality of the AMF described above, the AMF may provide support for Network Slice restriction and Network Slice instance restriction based on NWDAF analytics."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may provide support for the Disaster Roaming as described in clause 5.40."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may also include following functionalities to support Network Slice Admission Control:"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport of NSAC for maximum number of UEs as defined in clauses 5.15.11.1 and 5.15.11.3."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionality of the AMF described above, the AMF may include the following functionality to support SNPNs:"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for Onboarding of UEs for SNPNs."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may also include following functionalities to support satellite backhaul:"
+    },
+    {
+     "type": "list_item",
+     "level": 1,
+     "text": "-\tSupport for reporting satellite backhaul category and its modification based on AMF local configuration to SMF as defined in clause 5.43.4."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may provide support for Network Slice instance change for PDU sessions as defined in clause 5.15.5.3."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may also support functionalities for Partial Network Slice support in a Registration Area as described in clause 5.15.17."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may also include functionalities to support NS-AoS not matching deployed Tracking Areas as described in clause 5.15.18."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may also include functionalities to support Network Slice Replacement as described in clause 5.15.19."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to the functionalities of the AMF described above, the AMF may also include functionalities to enforce the LADN Service Area per LADN DNN and S-NSSAI for a UE as described in clause 5.6.5a, as well as to enforce the LADN Service Area per LADN DNN for a UE in clause 5.6.5."
+    }
+   ]
+  }
+ ]
+}
