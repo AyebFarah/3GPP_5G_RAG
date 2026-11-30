@@ -1,0 +1,70 @@
+[
+  {
+    "id": "S24-01",
+    "question": "What does cause #9 mean in 5GMM?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 24.501",
+        "section": "A.1"
+      },
+      {
+        "spec": "TS 24.501",
+        "section": "9.11.3.2"
+      }
+    ],
+    "reference_answer": "Cause #9 - UE identity cannot be derived by the network. This 5GMM cause is sent to the UE when the network cannot derive the UE's identity from the 5G-GUTI or 5G-S-TMSI because of e.g. no matching identity/context in the network, failure to validate the UE's identity due to integrity check failure of the received message.",
+    "notes": "Copied from TS 24.501 A.1. Cause #9 is also used in 5.5.1.3.5, 5.6.1.5 and 4.4.4.3 (usage, not definition). In 9.11.3.2 the cause is coded in bits."
+  },
+  {
+    "id": "S24-02",
+    "question": "What is the value of timer T3510 and when is it started?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 24.501",
+        "section": "10.2"
+      }
+    ],
+    "reference_answer": "T3510 | 15s NOTE 7 NOTE 8 In WB-N1/CE mode, 85s For access via a satellite NG-RAN cell, 27s NOTE 12 | 5GMM-REGISTERED-INITIATED | Transmission of REGISTRATION REQUEST message | REGISTRATION ACCEPT message received or REGISTRATION REJECT message received | Start T3511 or T3502 as specified in clause 5.5.1.2.7 if T3510 expired during registration procedure for initial registration. Start T3511 or T3502 as specified in clause 5.5.1.3.7 if T3510 expired during the registration procedure for mobility and periodic registration update\nT3511 | 10s | 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION 5GMM-REGISTERED.ATTEMPTING-REGISTRATION-UPDATE 5GMM-REGISTERED.NORMAL-SERVICE or 5GMM-REGISTERED.NON-ALLOWED-SERVICE | At registration failure due to lower layer failure, T3510 timeout or registration rejected with other 5GMM cause values than those treated in clause 5.5.1.2.5 for initial registration or clause 5.5.1.3.5 for mobility and periodic registration | Transmission of REGISTRATION REQUEST message 5GMM-CONNECTED mode entered (NOTE 5) | Retransmission of the REGISTRATION REQUEST message, if still required",
+    "notes": "DRAFT: extracted from the timer table. Verify the correct row and manually review the answer."
+  },
+  {
+    "id": "S23-01",
+    "question": "What is the role of the AMF in the 5G system architecture?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 23.501",
+        "section": "6.2.1"
+      }
+    ],
+    "reference_answer": "The Access and Mobility Management function (AMF) includes the following functionality. Some or all of the AMF functionalities may be supported in a single instance of an AMF: - Termination of RAN CP interface (N2). - Termination of NAS (N1), NAS ciphering and integrity protection. - Registration management. - Connection management. - Reachability management. - Mobility Management. - Lawful intercept (for AMF events and interface to LI System). - Provide transport for SM messages between UE and SMF. - Transparent proxy for routing SM messages. - Access Authentication. - Access Authorization. - Provide transport for SMS messages between UE and SMSF. - Security Anchor Functionality (SEAF) as specified in TS 33.501 [29]. - Location Services management for regulatory services. - Provide transport for Location Services messages between UE and LMF",
+    "notes": "DRAFT: first 130 words extracted from section 6.2.1 and its subsections. Review and trim."
+  },
+  {
+    "id": "X-01",
+    "question": "Describe the registration procedure and the NAS messages exchanged between the UE and the AMF.",
+    "type": "cross",
+    "expected": [
+      {
+        "spec": "TS 23.501",
+        "section": "5.3.2"
+      },
+      {
+        "spec": "TS 24.501",
+        "section": "5.5.1.2"
+      }
+    ],
+    "reference_answer": "[TS 23.501, Section 5.3.2]\nA UE/user needs to register with the network to receive services that requires registration. Once registered and if applicable the UE updates its registration with the network (see TS 23.502 [3]): - periodically, in order to remain reachable (Periodic Registration Update); or - upon mobility (Mobility Registration Update); or - to update its capabilities or re-negotiate protocol parameters (Mobility Registration Update). The Initial Registration procedure involves execution of Network Access Control functions as defined in clause 5.2 (i.e. user authentication and access authorization based on subscription profiles in UDM). As result of the Registration procedure, the identifier of the serving\n\n[TS 24.501, Section 5.5.1.2]\nThis procedure can be used by a UE for initial registration for 5GS services. When the UE initiates the registration procedure for initial registration, the UE shall indicate \"initial registration\" in the 5GS registration type IE. When the UE initiates the registration procedure for emergency services, the UE shall indicate \"emergency registration\" in the 5GS registration type IE. When the UE initiates the initial registration for onboarding services in SNPN, the UE shall indicate \"SNPN onboarding registration\" in the 5GS registration type IE. When the UE initiates the initial registration procedure for disaster roaming services, the UE shall indicate \"disaster",
+    "notes": "DRAFT: combines content from TS 23.501 section 5.3.2 and TS 24.501 section 5.5.1.2, including their subsections. Manually review the answer to ensure it explains the procedure and the NAS message exchange."
+  },
+  {
+    "id": "O-01",
+    "question": "How many subcarriers make up one resource block in 5G NR?",
+    "type": "out_of_corpus",
+    "expected": [],
+    "reference_answer": "I could not find this information in the documents.",
+    "notes": "Radio-layer information belongs to TS 38.xxx, which is not included in this corpus."
+  }
+]
