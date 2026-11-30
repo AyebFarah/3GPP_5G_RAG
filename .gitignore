@@ -13,3 +13,8 @@ __pycache__/
 
 # Extracted specs (keep only the zips in Data/)
 *.docx
+
+docs/BEFORE_WE_START.md
+docs/PROJECT_PLAN.md
+
+
