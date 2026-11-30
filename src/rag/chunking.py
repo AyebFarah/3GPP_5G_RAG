@@ -2,7 +2,6 @@
 
 Input:  parsed spec JSON files (PROJECT_PLAN.md §5.2), produced by T1 parsing.
 Output: artifacts/chunks/chunks.jsonl, one chunk per line (PROJECT_PLAN.md §5.3).
-Rules:  PROJECT_PLAN.md §6.3.
 
 Run (from the project root):
     python -m src.rag.chunking                       # real parsed specs -> artifacts/chunks/chunks.jsonl
