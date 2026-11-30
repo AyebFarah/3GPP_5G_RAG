@@ -1,13 +1,7 @@
-"""H1: structural chunking of the parsed specs.
+"""Structural chunking: parsed specs -> artifacts/chunks/chunks.jsonl (one chunk per line).
 
-Input:  parsed spec JSON files (PROJECT_PLAN.md §5.2), produced by T1 parsing.
-Output: artifacts/chunks/chunks.jsonl, one chunk per line (PROJECT_PLAN.md §5.3).
-Rules:  PROJECT_PLAN.md §6.3.
-
-Run (from the project root):
-    python -m src.rag.chunking                       # real parsed specs -> artifacts/chunks/chunks.jsonl
-    python -m src.rag.chunking --input tests/fixtures/parsed_sample_ts23501.json \
-        tests/fixtures/parsed_sample_ts24501.json --output tests/fixtures/chunks_sample.jsonl
+Usage:
+    python -m src.rag.chunking
 """
 from __future__ import annotations
 
@@ -48,7 +42,7 @@ def split_words(text: str, size: int) -> list[str]:
 # --- Loading and validation --------------------------------------------------
 
 def load_parsed(path: Path) -> dict:
-    """Load one parsed spec file and check it follows the §5.2 contract."""
+    """Load one parsed spec file and check its structure."""
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     missing = [k for k in DOC_KEYS if k not in doc]
@@ -121,11 +115,7 @@ def pack_text(units: list[str], budget: int, overlap: int) -> list[str]:
 
 
 def annotate_bits(cells: list[str]) -> list[str]:
-    """Add the decimal value to a row that starts with bit cells.
-
-    Coding tables write values only as bits, e.g. 5GMM cause #9 is `0 0 0 0 1 0 0 1`,
-    which no search for "cause #9" can match. Such a row becomes `00001001 (value 9) | ...`.
-    """
+    """Add the decimal value to a row starting with bits: `0 0 0 0 1 0 0 1` -> `00001001 (value 9)`."""
     bits = []
     for cell in cells:
         if cell not in ("0", "1"):
@@ -154,7 +144,7 @@ def pack_table(block: dict, budget: int) -> list[str]:
     if not rows:
         return []
     caption = normalize(block.get("caption", ""))
-    # Some description tables have one huge cell as first row: only repeat a short header.
+    # Some tables have one huge cell as first row: only repeat a short header.
     header_is_short = count_words(rows[0]) <= budget // 3
     head = ([caption] if caption else []) + ([rows[0]] if header_is_short else [])
     data_rows = rows[1:] if header_is_short else rows
@@ -231,7 +221,7 @@ def chunk_document(
             if block["type"] == "table":
                 bodies += [(b, "table") for b in pack_table(block, budget)]
         if not bodies:
-            continue  # heading only: its title still appears in the children's section_path
+            continue  # heading only
 
         dup_order = sec["order"] if number_count[number] > 1 and number in seen else None
         seen.add(number)
@@ -298,7 +288,7 @@ def main(argv: list[str] | None = None) -> None:
 
     missing = [p for p in args.input if not p.exists()]
     if missing:
-        raise SystemExit(f"Parsed spec not found: {missing}. Run the parsing step (T1) first.")
+        raise SystemExit(f"Parsed spec not found: {missing}. Run `python -m src.rag.parsing` first.")
 
     chunks: list[dict] = []
     for path in args.input:

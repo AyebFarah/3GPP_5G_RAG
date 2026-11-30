@@ -231,7 +231,7 @@ The **producer** of each format writes its fixture in `tests/fixtures/` on day 1
 }
 ```
 
-- `chunk_id` = `<spec without space>_<section with spaces as ->_<part>`, e.g. `TS24.501_9.11.3.2_0`, `TS24.501_Annex-A_0`. It must be **unique**. If a section number appears twice (see §6.1), the second one gets `-dup<order>` after the section: `TS24.501_8.2.6.35-dup656_0`.
+- `chunk_id` = `<spec without space>_<section with spaces as ->_<part>`, e.g. `TS24.501_9.11.3.2_0`, `TS23.501_Annex-A_0`. It must be **unique**. If a section number appears twice (see §6.1), the second one gets `-dup<order>` after the section: `TS24.501_8.2.6.35-dup649_0`.
 - `type` is `text` or `table`.
 - `text` always starts with the header line `[<spec> §<section> <title>]` so both BM25 and the embedding see where the chunk comes from.
 
