@@ -131,7 +131,8 @@ class Retriever:
             if reranker is None:
                 self.warn_once("rerank", "no src.rag.reranking module: reranking skipped")
             else:
-                candidates = [{**c, "score": float(c["rerank_score"])} for c in reranker(question, candidates, k)]
+                pool = candidates[:config.RERANK_CANDIDATES]
+                candidates = [{**c, "score": float(c["rerank_score"])} for c in reranker(question, pool, k)]
 
         return [{**c, "rank": i} for i, c in enumerate(candidates[:k], start=1)]
 

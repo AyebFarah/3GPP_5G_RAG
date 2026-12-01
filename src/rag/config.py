@@ -42,7 +42,8 @@ BM25_B = 0.75
 
 # --- Retrieval -----------------------------------------------------------------
 TOP_K = 5                  # chunks returned by retrieve()
-CANDIDATES = 50            # chunks taken from each retriever, and given to the reranker
+CANDIDATES = 50            # chunks taken from each retriever
+RERANK_CANDIDATES = 30     # best fused chunks given to the reranker
 RRF_K = 60                 # Reciprocal Rank Fusion constant
 
 # --- Reranking -----------------------------------------------------------------
@@ -54,6 +55,8 @@ RERANKER_BATCH_SIZE = 16
 LLM_PROVIDER = "ollama"
 LLM_MODEL = "qwen2.5:3b"
 OLLAMA_URL = "http://localhost:11434"
+LLM_TEMPERATURE = 0.0
+LLM_MAX_TOKENS = 1024
 REFUSAL = "I could not find this information in the documents."
 
 # --- Evaluation ----------------------------------------------------------------
