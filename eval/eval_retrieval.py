@@ -116,8 +116,10 @@ def main(argv: list[str] | None = None) -> None:
         log.warning("no router yet: routing=True configs give the same results as routing=False")
 
     rows, details = [], []
-    for cfg in CONFIGS:
+    for i, cfg in enumerate(CONFIGS, 1):
+        print(f"[{i}/{len(CONFIGS)}] {cfg['config']} ...", flush=True)
         row, per_question = evaluate_config(questions, retrieval.retrieve, cfg)
+        print(f"      done in {sum(d['seconds'] for d in per_question):.0f} s", flush=True)
         rows.append(row)
         details += per_question
     write_results(rows, details, args.out)
