@@ -45,10 +45,18 @@ TOP_K = 5                  # chunks returned by retrieve()
 CANDIDATES = 50            # chunks taken from each retriever, and given to the reranker
 RRF_K = 60                 # Reciprocal Rank Fusion constant
 
+# --- Reranking -----------------------------------------------------------------
+RERANKER_MODEL = "BAAI/bge-reranker-base"   # light alternative: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANKER_MAX_LENGTH = 512
+RERANKER_BATCH_SIZE = 16
+
+# --- Generation ----------------------------------------------------------------
+LLM_PROVIDER = "ollama"
+LLM_MODEL = "qwen2.5:3b"
+OLLAMA_URL = "http://localhost:11434"
+REFUSAL = "I could not find this information in the documents."
+
 # --- Evaluation ----------------------------------------------------------------
 TESTSET_FILE = ROOT / "eval" / "testset.json"
 RESULTS_DIR = ROOT / "results"
 EVAL_KS = (1, 3, 5, 10)
-
-# --- Generation --------------------------------------------------------------
-REFUSAL = "I could not find this information in the documents."
