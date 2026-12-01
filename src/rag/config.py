@@ -45,5 +45,10 @@ TOP_K = 5                  # chunks returned by retrieve()
 CANDIDATES = 50            # chunks taken from each retriever, and given to the reranker
 RRF_K = 60                 # Reciprocal Rank Fusion constant
 
+# --- Evaluation ----------------------------------------------------------------
+TESTSET_FILE = ROOT / "eval" / "testset.json"
+RESULTS_DIR = ROOT / "results"
+EVAL_KS = (1, 3, 5, 10)
+
 # --- Generation --------------------------------------------------------------
 REFUSAL = "I could not find this information in the documents."
