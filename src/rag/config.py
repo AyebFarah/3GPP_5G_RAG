@@ -45,6 +45,8 @@ TOP_K = 5                  # chunks returned by retrieve()
 CANDIDATES = 50            # chunks taken from each retriever
 RERANK_CANDIDATES = 30     # best fused chunks given to the reranker
 RRF_K = 60                 # Reciprocal Rank Fusion constant
+MAX_PER_SECTION = 2        # max chunks of one section in the final top-k
+ROUTING_MODE = "soft"      # "soft": boost the routed spec, "hard": search only the routed spec
 
 # --- Reranking -----------------------------------------------------------------
 RERANKER_MODEL = "BAAI/bge-reranker-base"   # light alternative: "cross-encoder/ms-marco-MiniLM-L-6-v2"

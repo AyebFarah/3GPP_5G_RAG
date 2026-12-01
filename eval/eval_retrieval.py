@@ -19,12 +19,16 @@ from src.rag import config, retrieval
 
 log = logging.getLogger(__name__)
 
+FLAGS = ("hybrid", "routing", "routing_mode", "rerank", "diverse")
+FULL = {"hybrid": True, "routing": True, "routing_mode": "soft", "rerank": True, "diverse": True}
 CONFIGS = [
-    {"config": "vector_only", "hybrid": False, "routing": False, "rerank": False},
-    {"config": "full", "hybrid": True, "routing": True, "rerank": True},
-    {"config": "full_no_hybrid", "hybrid": False, "routing": True, "rerank": True},
-    {"config": "full_no_routing", "hybrid": True, "routing": False, "rerank": True},
-    {"config": "full_no_rerank", "hybrid": True, "routing": True, "rerank": False},
+    {"config": "vector_only", **FULL, "hybrid": False, "routing": False, "rerank": False, "diverse": False},
+    {"config": "full", **FULL},
+    {"config": "full_no_hybrid", **FULL, "hybrid": False},
+    {"config": "full_no_routing", **FULL, "routing": False},
+    {"config": "full_hard_routing", **FULL, "routing_mode": "hard"},
+    {"config": "full_no_rerank", **FULL, "rerank": False},
+    {"config": "full_no_diverse", **FULL, "diverse": False},
 ]
 
 RetrieveFn = Callable[..., list[dict]]
@@ -46,29 +50,40 @@ def first_hit_rank(results: list[dict], expected: list[dict]) -> int | None:
     return None
 
 
-def evaluate_config(questions: list[dict], retrieve_fn: RetrieveFn, cfg: dict, ks=config.EVAL_KS) -> tuple[dict, list[dict]]:
+def all_specs_found(results: list[dict], expected: list[dict]) -> bool:
+    """True if every expected spec has at least one correct chunk in the results."""
+    specs = {e["spec"] for e in expected}
+    return all(any(is_hit(r, [e for e in expected if e["spec"] == s]) for r in results) for s in specs)
+
+
+def evaluate_config(questions: list[dict], retrieve_fn: RetrieveFn, cfg: dict, ks=config.EVAL_KS,
+                    top_k: int = config.TOP_K) -> tuple[dict, list[dict]]:
     """Run every question with one configuration; return the summary row and per-question details."""
     details = []
     for q in questions:
         start = time.perf_counter()
-        results = retrieve_fn(q["question"], max(ks), hybrid=cfg["hybrid"], rerank=cfg["rerank"], routing=cfg["routing"])
+        results = retrieve_fn(q["question"], max(ks), **{f: cfg[f] for f in FLAGS})
         seconds = time.perf_counter() - start
         rank = first_hit_rank(results, q["expected"])
+        multi_spec = len({e["spec"] for e in q["expected"]}) > 1
         details.append({
             "config": cfg["config"],
             "id": q["id"],
             "type": q["type"],
             "first_hit_rank": rank,
+            "all_specs_top_k": all_specs_found(results[:top_k], q["expected"]) if multi_spec else None,
             "seconds": round(seconds, 3),
             "retrieved": [f"{r['spec']} §{r['section']}" for r in results],
             "expected": [f"{e['spec']} §{e['section']}" for e in q["expected"]],
         })
 
     n = len(details)
-    row = {key: cfg[key] for key in ("config", "hybrid", "routing", "rerank")}
+    row = {key: cfg[key] for key in ("config", *FLAGS)}
     for k in ks:
         row[f"recall@{k}"] = round(sum(d["first_hit_rank"] is not None and d["first_hit_rank"] <= k for d in details) / n, 3)
     row["mrr"] = round(sum(1 / d["first_hit_rank"] for d in details if d["first_hit_rank"]) / n, 3)
+    multi = [d["all_specs_top_k"] for d in details if d["all_specs_top_k"] is not None]
+    row[f"both_specs@{top_k}"] = round(sum(multi) / len(multi), 3) if multi else None
     row["n_questions"] = n
     row["avg_seconds"] = round(sum(d["seconds"] for d in details) / n, 3)
     return row, details
@@ -94,7 +109,7 @@ def write_results(rows: list[dict], details: list[dict], out_dir: Path) -> None:
 
 def print_table(rows: list[dict]) -> None:
     """Print the summary as a table."""
-    cols = [c for c in rows[0] if c not in ("hybrid", "routing", "rerank")]
+    cols = [c for c in rows[0] if c not in FLAGS]
     print(" | ".join(f"{c:>15}" if i == 0 else f"{c:>11}" for i, c in enumerate(cols)))
     for row in rows:
         print(" | ".join(f"{row[c]!s:>15}" if i == 0 else f"{row[c]!s:>11}" for i, c in enumerate(cols)))
