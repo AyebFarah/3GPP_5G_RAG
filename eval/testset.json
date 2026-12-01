@@ -1,0 +1,296 @@
+[
+  {
+    "id": "S24-01",
+    "question": "What does cause #9 mean in 5GMM?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "A.1"},
+      {"spec": "TS 24.501", "section": "9.11.3.2"}
+    ],
+    "reference_answer": "Cause #9 - UE identity cannot be derived by the network. This 5GMM cause is sent to the UE when the network cannot derive the UE's identity from the 5G-GUTI or 5G-S-TMSI because of e.g. no matching identity/context in the network, or failure to validate the UE's identity due to integrity check failure of the received message.",
+    "notes": "A.1 explains the cause; 9.11.3.2 codes it (00001001)."
+  },
+  {
+    "id": "S24-02",
+    "question": "What is the value of timer T3510 and when is it started?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "10.2"},
+      {"spec": "TS 24.501", "section": "5.5.1.2.2"},
+      {"spec": "TS 24.501", "section": "5.5.1.3.2"}
+    ],
+    "reference_answer": "T3510 is 15 s (85 s in WB-N1/CE mode, 27 s for access via a satellite NG-RAN cell). The UE starts it on transmission of the REGISTRATION REQUEST message (state 5GMM-REGISTERED-INITIATED) and stops it when a REGISTRATION ACCEPT or REGISTRATION REJECT message is received.",
+    "notes": "Table 10.2.1; started in 5.5.1.2.2 (initial registration) and 5.5.1.3.2 (mobility and periodic registration update)."
+  },
+  {
+    "id": "S24-03",
+    "question": "What does 5GSM cause #27 mean?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "B.1"},
+      {"spec": "TS 24.501", "section": "9.11.4.2"}
+    ],
+    "reference_answer": "Cause #27 - Missing or unknown DNN. This 5GSM cause is used by the network to indicate that the requested service was rejected by the external DN because the DNN was not included although required or if the DNN could not be resolved.",
+    "notes": "Not to be confused with 5GMM cause #27 (N1 mode not allowed)."
+  },
+  {
+    "id": "S24-04",
+    "question": "What is the purpose of the NAS security mode control procedure?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "5.4.2.1"}
+    ],
+    "reference_answer": "The purpose of the NAS security mode control procedure is to take a 5G NAS security context into use, and initialise and start NAS signalling security between the UE and the AMF with the corresponding 5G NAS keys and 5G NAS security algorithms. The network may also initiate it to change the 5G NAS security algorithms of a context already in use, to change the value of uplink NAS COUNT used in the latest SECURITY MODE COMPLETE message, or to provide the Selected EPS NAS security algorithms to the UE.",
+    "notes": ""
+  },
+  {
+    "id": "S24-05",
+    "question": "What is the purpose of the identification procedure?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "5.4.3.1"}
+    ],
+    "reference_answer": "The purpose of the identification procedure is to request a particular UE to provide specific identification parameters, e.g. the SUCI, the IMEI, the IMEISV, the EUI-64 or the MAC address. The SUCI is a privacy preserving identifier containing the concealed SUPI; the IMEI, the IMEISV, the EUI-64 and the MAC address are formats of PEI.",
+    "notes": ""
+  },
+  {
+    "id": "S24-06",
+    "question": "Which message does the AMF send to initiate the NAS security mode control procedure, and which timer does it start?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "5.4.2.2"}
+    ],
+    "reference_answer": "The AMF initiates the NAS security mode control procedure by sending a SECURITY MODE COMMAND message to the UE and starting timer T3560.",
+    "notes": ""
+  },
+  {
+    "id": "S24-07",
+    "question": "When does a UE enter the 5GMM-REGISTERED-INITIATED state?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "5.1.3.2.1.2.3"}
+    ],
+    "reference_answer": "A UE enters the state 5GMM-REGISTERED-INITIATED after it has started the initial registration procedure or the registration procedure for mobility and periodic registration update, and is waiting for a response from the network.",
+    "notes": ""
+  },
+  {
+    "id": "S24-08",
+    "question": "Who sends the REGISTRATION REQUEST message, to whom, and what is its significance?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "8.2.6.1"}
+    ],
+    "reference_answer": "The REGISTRATION REQUEST message is sent by the UE to the AMF (direction: UE to network). Its significance is dual. Its content is given in table 8.2.6.1.1.",
+    "notes": ""
+  },
+  {
+    "id": "S24-09",
+    "question": "What is the purpose of the service request procedure?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "5.6.1.1"}
+    ],
+    "reference_answer": "The purpose of the service request procedure is to: a) change the 5GMM mode from 5GMM-IDLE to 5GMM-CONNECTED mode; b) request the establishment of user-plane resources for PDU sessions which are established without user-plane resources (if the UE is not using control plane CIoT 5GS optimization); or c) initiate transfer of user data via the control plane if the UE is using control plane CIoT 5GS optimization and is in 5GMM-IDLE mode.",
+    "notes": ""
+  },
+  {
+    "id": "S24-10",
+    "question": "What is the purpose of the UE-requested PDU session establishment procedure?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 24.501", "section": "6.4.1.1"}
+    ],
+    "reference_answer": "Its purpose is to establish a new PDU session with a DN, to perform handover of an existing PDU session between 3GPP access and non-3GPP access, to transfer an existing PDN connection in the EPS (or in an untrusted non-3GPP access connected to the EPC) to the 5GS, to establish an MA PDU session to support ATSSS, or to relay the service associated with the RSC for 5G ProSe layer-3 UE-to-network relay. If accepted by the network, the PDU session enables exchange of PDUs between the UE and the DN.",
+    "notes": ""
+  },
+  {
+    "id": "S23-01",
+    "question": "What is the role of the AMF in the 5G system architecture?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "6.2.1"}
+    ],
+    "reference_answer": "The AMF includes: termination of the RAN CP interface (N2); termination of NAS (N1), NAS ciphering and integrity protection; registration management; connection management; reachability management; mobility management; lawful intercept for AMF events; transport for SM messages between UE and SMF; transparent proxy for routing SM messages; access authentication; access authorization; transport for SMS messages between UE and SMSF; Security Anchor Functionality (SEAF); location services management for regulatory services; transport for location services messages between UE and LMF.",
+    "notes": "Main items of the AMF functionality list."
+  },
+  {
+    "id": "S23-02",
+    "question": "What are the main functions of the SMF?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "6.2.2"}
+    ],
+    "reference_answer": "The SMF includes: session management (session establishment, modification and release, including tunnel maintenance between UPF and AN node); UE IP address allocation and management; DHCPv4/DHCPv6 functions; selection and control of the UP function; configuring traffic steering at the UPF; termination of interfaces towards policy control functions; lawful intercept for SM events; support for charging and control of charging data collection at the UPF; termination of SM parts of NAS messages.",
+    "notes": "Main items of the SMF functionality list."
+  },
+  {
+    "id": "S23-03",
+    "question": "What are the main functions of the UPF?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "6.2.3"}
+    ],
+    "reference_answer": "The UPF includes: anchor point for intra-/inter-RAT mobility; allocation of UE IP address/prefix in response to SMF request; external PDU session point of interconnect to the data network; packet routing and forwarding; packet inspection; user plane part of policy rule enforcement; lawful intercept (UP collection); traffic usage reporting; QoS handling for the user plane; uplink traffic verification; transport level packet marking; downlink packet buffering and downlink data notification triggering; sending and forwarding of end markers to the source NG-RAN node.",
+    "notes": "Main items of the UPF functionality list."
+  },
+  {
+    "id": "S23-04",
+    "question": "What is a QoS Flow and how is it identified?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.7.1.1"}
+    ],
+    "reference_answer": "The 5G QoS model is based on QoS Flows, which can be GBR or Non-GBR. The QoS Flow is the finest granularity of QoS differentiation in the PDU Session. A QoS Flow ID (QFI) is used to identify a QoS Flow in the 5G System; user plane traffic with the same QFI within a PDU Session receives the same traffic forwarding treatment. The QFI is carried in an encapsulation header on N3.",
+    "notes": ""
+  },
+  {
+    "id": "S23-05",
+    "question": "What is an S-NSSAI composed of?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.15.2.1"}
+    ],
+    "reference_answer": "An S-NSSAI identifies a Network Slice. It is comprised of a Slice/Service type (SST), which refers to the expected Network Slice behaviour in terms of features and services, and an optional Slice Differentiator (SD), which complements the SST to differentiate amongst multiple Network Slices of the same Slice/Service type.",
+    "notes": ""
+  },
+  {
+    "id": "S23-06",
+    "question": "What are the standardised SST values?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.15.2.2"}
+    ],
+    "reference_answer": "eMBB = 1 (5G enhanced Mobile Broadband), URLLC = 2 (ultra-reliable low latency communications), MIoT = 3 (massive IoT), V2X = 4 (V2X services), HMTC = 5 (High-Performance Machine-Type Communications), HDLLC = 6 (High Data rate and Low Latency Communications). A PLMN does not need to support all standardised SST values.",
+    "notes": "Table 5.15.2.2-1."
+  },
+  {
+    "id": "S23-07",
+    "question": "What are the two Registration Management states and what do they mean?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.3.2.2"}
+    ],
+    "reference_answer": "Two RM states are used in the UE and the AMF to reflect the registration status of the UE in the selected PLMN: RM-DEREGISTERED and RM-REGISTERED. In RM-DEREGISTERED the UE is not registered with the network and the UE context in the AMF holds no valid location or routing information, so the UE is not reachable by the AMF. In RM-REGISTERED the UE is registered with the network and can receive services that require registration.",
+    "notes": "5.3.2.2.1 to 5.3.2.2.3."
+  },
+  {
+    "id": "S23-08",
+    "question": "What are the two Connection Management states of the UE?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.3.3.2"}
+    ],
+    "reference_answer": "Two CM states reflect the NAS signalling connection of the UE with the AMF: CM-IDLE and CM-CONNECTED. A UE in CM-IDLE has no NAS signalling connection with the AMF over N1 (and no AN signalling, N2 or N3 connection). A UE in CM-CONNECTED has a NAS signalling connection with the AMF over N1. The CM states for 3GPP access and non-3GPP access are independent of each other.",
+    "notes": "5.3.3.2.1 to 5.3.3.2.3."
+  },
+  {
+    "id": "S23-09",
+    "question": "Between which entities are the reference points N1, N2 and N3 defined?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "4.2.7"}
+    ],
+    "reference_answer": "N1: reference point between the UE and the AMF. N2: reference point between the (R)AN and the AMF. N3: reference point between the (R)AN and the UPF.",
+    "notes": ""
+  },
+  {
+    "id": "S23-10",
+    "question": "How is the 5G-GUTI structured?",
+    "type": "simple",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.9.4"}
+    ],
+    "reference_answer": "The 5G-GUTI is allocated by the AMF and structured as <5G-GUTI> := <GUAMI> <5G-TMSI>, where the GUAMI identifies one or more AMF(s). The GUAMI is structured as <GUAMI> := <MCC> <MNC> <AMF Region ID> <AMF Set ID> <AMF Pointer>. When the GUAMI identifies only one AMF, the 5G-TMSI identifies the UE uniquely within the AMF.",
+    "notes": ""
+  },
+  {
+    "id": "X-01",
+    "question": "Describe the registration procedure and the NAS messages exchanged between the UE and the AMF.",
+    "type": "cross",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.3.2"},
+      {"spec": "TS 24.501", "section": "5.5.1.2"}
+    ],
+    "reference_answer": "A UE needs to register with the network to receive services that require registration; it later updates its registration periodically, upon mobility, or to update its capabilities. The initial registration involves network access control (user authentication and access authorization), and the serving AMF is registered in the UDM (TS 23.501 5.3.2.1). In NAS (TS 24.501 5.5.1.2), the UE in 5GMM-DEREGISTERED sends a REGISTRATION REQUEST message to the AMF and starts timer T3510. If the registration is accepted, the AMF sends a REGISTRATION ACCEPT message; if it contains a 5G-GUTI, the UE returns a REGISTRATION COMPLETE message. If it cannot be accepted, the AMF sends a REGISTRATION REJECT message with a 5GMM cause value.",
+    "notes": "Authentication and security mode control (TS 24.501 5.4.1, 5.4.2) can also be cited."
+  },
+  {
+    "id": "X-02",
+    "question": "How is a PDU session established, and which NAS messages are exchanged between the UE and the network?",
+    "type": "cross",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.6.1"},
+      {"spec": "TS 24.501", "section": "6.4.1"}
+    ],
+    "reference_answer": "The 5GC provides a PDU Connectivity Service, i.e. exchange of PDUs between a UE and a data network identified by a DNN, through PDU Sessions established upon request from the UE; the SMF checks that the UE requests comply with the user subscription (TS 23.501 5.6.1). In NAS (TS 24.501 6.4.1), the UE creates a PDU SESSION ESTABLISHMENT REQUEST message, sends it using the NAS transport procedure (UL NAS TRANSPORT) and starts timer T3580. If the connectivity is accepted, the SMF creates a PDU SESSION ESTABLISHMENT ACCEPT message and the UE stops T3580; if rejected, the SMF creates a PDU SESSION ESTABLISHMENT REJECT message with a 5GSM cause.",
+    "notes": ""
+  },
+  {
+    "id": "X-03",
+    "question": "What happens when a UE de-registers: which RM state does it go to and which NAS messages are exchanged?",
+    "type": "cross",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.3.2.2.2"},
+      {"spec": "TS 24.501", "section": "5.5.2.2"}
+    ],
+    "reference_answer": "After de-registration the UE is in RM-DEREGISTERED: it is not registered with the network and the AMF holds no valid location or routing information for it, so it is not reachable (TS 23.501 5.3.2.2.2). For UE-initiated de-registration (TS 24.501 5.5.2.2), the UE sends a DEREGISTRATION REQUEST message whose De-registration type IE indicates whether it is due to switch off. If it is not a switch off, the AMF answers with a DEREGISTRATION ACCEPT message; for a switch off the procedure is complete when the AMF receives the DEREGISTRATION REQUEST.",
+    "notes": "Network-initiated de-registration is in TS 24.501 5.5.2.3."
+  },
+  {
+    "id": "X-04",
+    "question": "How does a UE in CM-IDLE get back to CM-CONNECTED, and which NAS messages are used?",
+    "type": "cross",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.3.3.2.2"},
+      {"spec": "TS 24.501", "section": "5.6.1"}
+    ],
+    "reference_answer": "A UE in CM-IDLE and RM-REGISTERED performs a Service Request procedure to respond to paging (unless in MICO mode) or when it has uplink signalling or user data to send (TS 23.501 5.3.3.2.2). In NAS (TS 24.501 5.6.1), the UE sends a SERVICE REQUEST message to the AMF, starts timer T3517 and enters 5GMM-SERVICE-REQUEST-INITIATED. On SERVICE ACCEPT the UE stops T3517 and enters 5GMM-REGISTERED; if the request cannot be accepted, the network returns a SERVICE REJECT message with a 5GMM cause value.",
+    "notes": ""
+  },
+  {
+    "id": "X-05",
+    "question": "How does a UE register to network slices, and how are the requested and allowed NSSAI carried in NAS?",
+    "type": "cross",
+    "expected": [
+      {"spec": "TS 23.501", "section": "5.15.5.2.1"},
+      {"spec": "TS 24.501", "section": "5.5.1.2"}
+    ],
+    "reference_answer": "At registration the UE provides a Requested NSSAI containing the S-NSSAI(s) of the network slice(s) it wishes to register to (based on its Configured NSSAI and/or Allowed NSSAI); the AMF returns an Allowed NSSAI in the Registration Accept, and may reject S-NSSAIs with a cause (TS 23.501 5.15.5.2.1). In NAS, the UE includes the requested NSSAI (and mapped S-NSSAIs if available) in the REGISTRATION REQUEST message (TS 24.501 5.5.1.2.2), and the AMF includes the allowed NSSAI for the current PLMN or SNPN in the REGISTRATION ACCEPT message (TS 24.501 5.5.1.2.4).",
+    "notes": ""
+  },
+  {
+    "id": "X-06",
+    "question": "Which network function terminates NAS security, and how is NAS security activated between the UE and the network?",
+    "type": "cross",
+    "expected": [
+      {"spec": "TS 23.501", "section": "6.2.1"},
+      {"spec": "TS 24.501", "section": "5.4.2"}
+    ],
+    "reference_answer": "The AMF terminates NAS (N1) and performs NAS ciphering and integrity protection (TS 23.501 6.2.1). NAS signalling security is started with the NAS security mode control procedure (TS 24.501 5.4.2): the AMF sends a SECURITY MODE COMMAND message and starts T3560; the UE checks the message (integrity check, replayed UE security capabilities) and, if accepted, answers with SECURITY MODE COMPLETE. 5GSM messages are protected indirectly by being piggybacked in protected 5GMM messages (UL/DL NAS TRANSPORT) (TS 24.501 4.4.1).",
+    "notes": "TS 24.501 4.4 can also be cited."
+  },
+  {
+    "id": "O-01",
+    "question": "How many subcarriers make up one resource block in 5G NR?",
+    "type": "out_of_corpus",
+    "expected": [],
+    "reference_answer": "I could not find this information in the documents.",
+    "notes": "Radio layer (TS 38.211). 'subcarrier' and 'resource block' appear in neither spec."
+  },
+  {
+    "id": "O-02",
+    "question": "Which modulation schemes are supported on the PDSCH in NR?",
+    "type": "out_of_corpus",
+    "expected": [],
+    "reference_answer": "I could not find this information in the documents.",
+    "notes": "Radio layer (TS 38.211/38.214). 'PDSCH' appears in neither spec."
+  },
+  {
+    "id": "O-03",
+    "question": "Which functions does the MILENAGE algorithm set define for authentication and key generation?",
+    "type": "out_of_corpus",
+    "expected": [],
+    "reference_answer": "I could not find this information in the documents.",
+    "notes": "Security algorithms (TS 35.205/35.206). 'MILENAGE' appears in neither spec."
+  }
+]
