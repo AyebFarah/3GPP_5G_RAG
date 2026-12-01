@@ -1,8 +1,8 @@
 """Tests for the retrieval metrics, with a fake retrieve function."""
-from eval.eval_retrieval import evaluate_config, first_hit_rank, is_hit
+from eval.eval_retrieval import all_specs_found, evaluate_config, first_hit_rank, is_hit
 
 EXPECTED = [{"spec": "TS 24.501", "section": "5.5.1.2"}]
-CFG = {"config": "test", "hybrid": True, "routing": True, "rerank": False}
+CFG = {"config": "test", "hybrid": True, "routing": True, "routing_mode": "soft", "rerank": False, "diverse": True}
 
 
 def chunk(spec, section, rank):
@@ -39,3 +39,26 @@ def test_recall_and_mrr():
     assert row["recall@5"] == round(2 / 3, 3)
     assert row["mrr"] == round((1 + 1 / 4) / 3, 3)
     assert [d["first_hit_rank"] for d in details] == [1, 4, None]
+
+
+def test_all_specs_found():
+    expected = [{"spec": "TS 23.501", "section": "5.3.2"}, {"spec": "TS 24.501", "section": "5.5.1.2"}]
+    one_spec = [chunk("TS 23.501", "5.3.2.1", 1), chunk("TS 24.501", "4.4", 2)]
+    both = one_spec + [chunk("TS 24.501", "5.5.1.2.2", 3)]
+    assert not all_specs_found(one_spec, expected)
+    assert all_specs_found(both, expected)
+
+
+def test_both_specs_metric_ignores_single_spec_questions():
+    cross = [{"spec": "TS 23.501", "section": "5.3.2"}, {"spec": "TS 24.501", "section": "5.5.1.2"}]
+    questions = [
+        {"id": "a", "type": "simple", "question": "single", "expected": EXPECTED},
+        {"id": "b", "type": "cross", "question": "cross", "expected": cross},
+    ]
+
+    def fake_retrieve(question, k, **flags):
+        return [chunk("TS 24.501", "5.5.1.2", 1), chunk("TS 23.501", "5.3.2", 2)][:k]
+
+    row, details = evaluate_config(questions, fake_retrieve, CFG, ks=(1, 3), top_k=2)
+    assert row["both_specs@2"] == 1.0
+    assert details[0]["all_specs_top_k"] is None

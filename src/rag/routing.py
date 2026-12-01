@@ -19,6 +19,7 @@ import sys
 S23, S24 = "TS 23.501", "TS 24.501"
 ALL_SPECS = [S23, S24]
 MARGIN = 2.0   # a spec wins alone only if it has at least MARGIN x the other's points
+MIN_OTHER = 2  # if the other spec also has this many points, the question touches both: search both
 
 _MSG = (r"(registration|service|configuration update|authentication|identity|security mode|"
         r"de-?registration|pdu session (establishment|modification|release)|notification|"
@@ -49,7 +50,9 @@ CLUES: list[tuple[re.Pattern, str, int, str]] = [(re.compile(p, re.I), s, w, lab
     (r"\bnetwork functions?\b|\bNFs?\b",     S23, 2, "network function"),
     (r"\b(UPF|NRF|NSSF|PCF|NEF)\b",          S23, 2, "NF name"),
     (r"\b(SMF|UDM|AUSF)\b",                  S23, 1, "NF name"),
-    (r"\b(RM|CM) states?\b|registration management|connection management", S23, 2, "RM/CM"),
+    (r"\b(RM|CM) states?\b|\b(RM|CM)-(IDLE|CONNECTED|REGISTERED|DEREGISTERED)\b"
+     r"|registration management|connection management", S23, 2, "RM/CM"),
+    (r"\bSSC modes?\b|\bLADN\b", S23, 2, "SSC mode / LADN"),
     (r"\b(role|responsibilit\w+|functions?)\b", S23, 1, "role/function"),
     (r"\bN(1[0-9]|[2-9])\b",                 S23, 2, "reference point Nx"),
 ]]
@@ -78,7 +81,7 @@ def route(question: str) -> list[str]:
     """Returns the specs to search, e.g. ["TS 24.501"] or ["TS 23.501", "TS 24.501"]."""
     scores = explain(question)["scores"]
     s23, s24 = scores[S23], scores[S24]
-    if s23 == 0 and s24 == 0:
+    if (s23 == 0 and s24 == 0) or min(s23, s24) >= MIN_OTHER:
         return list(ALL_SPECS)
     if s23 >= MARGIN * s24:
         return [S23]

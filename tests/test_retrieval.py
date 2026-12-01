@@ -7,7 +7,7 @@ import pytest
 
 from src.rag import config, retrieval
 from src.rag.indexing import build_index, tokenize
-from src.rag.retrieval import Retriever, rrf
+from src.rag.retrieval import Retriever, cap_per_section, rrf
 
 CHUNKS = config.FIXTURES_DIR / "chunks_sample.jsonl"
 
@@ -85,8 +85,16 @@ def test_hybrid_finds_cause_9(retriever, no_router_no_reranker):
 def test_routing_filters_spec(retriever, monkeypatch):
     monkeypatch.setattr(retrieval, "load_router", lambda: (lambda q: ["TS 23.501"]))
     monkeypatch.setattr(retrieval, "load_reranker", lambda: None)
-    results = retriever.retrieve("registration request", 3)
+    results = retriever.retrieve("registration request", 3, routing_mode="hard")
     assert results and all(r["spec"] == "TS 23.501" for r in results)
+
+
+def test_soft_routing_keeps_other_spec(retriever, monkeypatch):
+    monkeypatch.setattr(retrieval, "load_router", lambda: (lambda q: ["TS 23.501"]))
+    monkeypatch.setattr(retrieval, "load_reranker", lambda: None)
+    results = retriever.retrieve("registration request", 10, routing_mode="soft")
+    specs = {r["spec"] for r in results}
+    assert specs == {"TS 23.501", "TS 24.501"}
 
 
 def test_routing_off_searches_everything(retriever, monkeypatch):
@@ -126,3 +134,15 @@ def test_manifest_written(tmp_path):
     manifest = build_index(CHUNKS, tmp_path, FakeEmbedder())
     saved = json.loads((tmp_path / config.INDEX_MANIFEST.name).read_text(encoding="utf-8"))
     assert saved == manifest and saved["n_chunks"] > 0
+
+
+def test_cap_per_section_keeps_order():
+    chunks = [{"spec": "TS 24.501", "section": s, "chunk_id": str(i)} for i, s in enumerate(["4.4", "4.4", "4.4", "5.5", "4.4"])]
+    kept = cap_per_section(chunks, max_per_section=2)
+    assert [c["chunk_id"] for c in kept] == ["0", "1", "3"]
+
+
+def test_diverse_limits_chunks_per_section(retriever, no_router_no_reranker):
+    results = retriever.retrieve("5GMM cause timers registration", 10)
+    sections = [(c["spec"], c["section"]) for c in results]
+    assert max(sections.count(s) for s in sections) <= config.MAX_PER_SECTION
