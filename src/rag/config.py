@@ -45,5 +45,13 @@ TOP_K = 5                  # chunks returned by retrieve()
 CANDIDATES = 50            # chunks taken from each retriever, and given to the reranker
 RRF_K = 60                 # Reciprocal Rank Fusion constant
 
+# --- T3: reranker + generation ---
+RERANKER_MODEL = "BAAI/bge-reranker-base"   # light alternative: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANKER_MAX_LENGTH = 512
+RERANKER_BATCH_SIZE = 16
+LLM_PROVIDER = "ollama"
+LLM_MODEL = "qwen2.5:3b"
+OLLAMA_URL = "http://localhost:11434"
+
 # --- Generation --------------------------------------------------------------
 REFUSAL = "I could not find this information in the documents."
