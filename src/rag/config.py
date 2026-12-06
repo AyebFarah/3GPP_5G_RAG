@@ -59,6 +59,7 @@ LLM_MODEL = "qwen2.5:3b"
 OLLAMA_URL = "http://localhost:11434"
 LLM_TEMPERATURE = 0.0
 LLM_MAX_TOKENS = 1024
+OLLAMA_NUM_CTX = 8192
 REFUSAL = "I could not find this information in the documents."
 
 # --- Evaluation ----------------------------------------------------------------

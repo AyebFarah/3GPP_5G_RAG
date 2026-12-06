@@ -48,3 +48,43 @@ def test_no_chunks_means_refusal_without_calling_llm():
     def boom(s, u):
         raise AssertionError("LLM must not be called")
     assert answer("q", [], llm_fn=boom)["refused"]
+
+
+def test_prompt_version_switch(monkeypatch):
+    from src.rag import generation
+    monkeypatch.setattr(config, "PROMPT_VERSION", 1, raising=False)
+    assert generation.system_prompt() == generation.SYSTEM_PROMPT_V1
+    monkeypatch.setattr(config, "PROMPT_VERSION", 2, raising=False)
+    assert generation.system_prompt() == generation.SYSTEM_PROMPT_V2
+    assert "EVERY sentence" in generation.SYSTEM_PROMPT_V2 and "EVERY sentence" not in generation.SYSTEM_PROMPT_V1
+
+
+def test_retry_when_no_valid_citation(monkeypatch):
+    monkeypatch.setattr(config, "CITATION_RETRY", True, raising=False)
+    replies = iter(["It means X.", "It means X. [TS 24.501 §A.1]"])
+    calls = []
+
+    def llm_fn(system, user):
+        calls.append(user)
+        return next(replies)
+
+    r = answer("q", CHUNKS, llm_fn=llm_fn)
+    assert len(calls) == 2 and "It means X." in calls[1] and "no valid citation" in calls[1]
+    assert r["answer"].endswith("[TS 24.501 §A.1]") and r["config"]["retried"] is True
+    assert [c["section"] for c in r["citations"]] == ["A.1"]
+
+
+def test_no_retry_by_default_or_when_citation_ok(monkeypatch):
+    calls = []
+
+    def llm_fn(system, user):
+        calls.append(1)
+        return "It means X."
+
+    monkeypatch.setattr(config, "CITATION_RETRY", False, raising=False)
+    r = answer("q", CHUNKS, llm_fn=llm_fn)
+    assert len(calls) == 1 and r["citations"] == [] and r["config"]["citation_retry"] is False
+    monkeypatch.setattr(config, "CITATION_RETRY", True, raising=False)
+    calls.clear()
+    answer("q", CHUNKS, llm_fn=lambda s, u: calls.append(1) or "ok [TS 24.501 §A.1]")
+    assert len(calls) == 1
