@@ -90,6 +90,9 @@ class Retriever:
         self.collection = chroma_client(index_dir).get_collection(config.CHROMA_COLLECTION)
         self.warned: set[str] = set()
         self.rerank_cache: dict[tuple, list[dict]] = {}
+        self._qvec: dict[str, np.ndarray] = {}
+        self._bm25_scores: dict[str, np.ndarray] = {}
+
 
     def warn_once(self, key: str, message: str) -> None:
         """Log a warning only the first time."""
@@ -99,7 +102,9 @@ class Retriever:
 
     def vector_search(self, question: str, specs: list[str] | None, n: int) -> list[tuple[str, float]]:
         """Closest chunks by embedding: (chunk_id, cosine similarity), best first."""
-        query = self.embedder.embed_query(question)
+        query = self._qvec.get(question)
+        if query is None:
+            query = self._qvec[question] = self.embedder.embed_query(question)
         where = {"spec": {"$in": specs}} if specs else None
         result = self.collection.query(
             query_embeddings=[query.tolist()], n_results=min(n, len(self.chunks)), where=where,
@@ -108,7 +113,9 @@ class Retriever:
 
     def bm25_search(self, question: str, specs: list[str] | None, n: int) -> list[tuple[str, float]]:
         """Best chunks by BM25 keyword score: (chunk_id, score), best first, only scores > 0."""
-        scores = self.bm25.get_scores(tokenize(question))
+        scores = self._bm25_scores.get(question)
+        if scores is None:
+            scores = self._bm25_scores[question] = self.bm25.get_scores(tokenize(question))
         if specs:
             scores = np.where(np.isin(self.spec_of, specs), scores, 0.0)
         top = np.argsort(-scores)[:n]

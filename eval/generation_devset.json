@@ -1,0 +1,15 @@
+[
+  {
+    "id": "D-01",
+    "question": "How is the 5G-GUTI structured?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 23.501",
+        "section": "5.9.4"
+      }
+    ],
+    "reference_answer": "The 5G-GUTI shall be structured as:\n<5G-GUTI> := <GUAMI> <5G-TMSI>\nwhere GUAMI identifies one or more AMF(s).\nWhen the GUAMI identifies only one AMF, the 5G-TMSI identifies the UE uniquely within the AMF. However, when AMF assigns a 5G-GUTI to the UE with a GUAMI value used by more than one AMF, the AMF shall ensure that the 5G-TMSI value used within the assigned 5G-GUTI is not already in use by the other AMF(s) sharing that GUAMI value.\nThe Globally Unique AMF ID (GUAMI) shall be structured as:\n<GUAMI> := <MCC> <MNC> <AMF Region ID> <AMF Set ID> <AMF Pointer>\nwhere AMF Region ID identifies the region, AMF Set ID uniquely identifies the AMF Set within the AMF Region and AMF Pointer identifies one or more AMFs within the AMF Set.",
+    "notes": "5G-GUTI and GUAMI structure."
+  }
+]

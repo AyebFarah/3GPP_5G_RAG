@@ -1,4 +1,4 @@
-"""Generation: prompt + LLM + citation check.
+"""Generation: prompt + LLM + citation check (contract: PROJECT_PLAN 5.5 / 5.6).
 
     answer(question, chunks) -> {"question", "answer", "refused", "citations", "context_chunk_ids",
                                  "model", "config", "invalid_citations"}
@@ -16,7 +16,7 @@ from src.rag import config, llm
 
 log = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = f"""You are an assistant that answers questions about the 3GPP 5G specifications \
+SYSTEM_PROMPT_V1 = f"""You are an assistant that answers questions about the 3GPP 5G specifications \
 TS 23.501 (system architecture) and TS 24.501 (NAS protocol), Release 18.
 
 Answer using ONLY the numbered passages given in the user message.
@@ -29,6 +29,42 @@ Rules:
 4. If the passages do not contain the answer, reply with exactly this sentence and nothing else: \
 {config.REFUSAL}
 5. If the passages answer only part of the question, answer that part with citations and state which part is not covered."""
+
+SYSTEM_PROMPT_V2 = f"""You are an assistant that answers questions about the 3GPP 5G specifications \
+TS 23.501 (system architecture) and TS 24.501 (NAS protocol), Release 18.
+
+Answer using ONLY the numbered passages given in the user message.
+
+Rules:
+1. Write the answer in English, clearly and precisely. Keep exact names (messages, IEs, timers, cause values).
+2. Use only facts stated in the passages. Never use outside knowledge, even if you know the answer.
+3. EVERY sentence and EVERY list item must end with the tag of the passage it comes from, copied exactly as \
+written in the passage header, for example [TS 24.501 §9.11.3.2]. An answer without tags is not acceptable. \
+Copy the specification number exactly as it appears in the tag, and cite only tags that appear in the passages.
+4. If the passages do not contain the answer, reply with exactly this sentence and nothing else: \
+{config.REFUSAL}
+5. If the passages answer only part of the question, answer that part with citations and state which part is not covered.
+
+Format example (the content is invented, only the format matters):
+The UE starts the timer when it sends the message. [TS 24.501 §5.9.9]
+- The timer stops when the reply arrives. [TS 24.501 §5.9.9]
+- The network stores the value. [TS 23.501 §4.9.9]"""
+
+SYSTEM_PROMPT = SYSTEM_PROMPT_V1          # kept for backward compatibility
+
+
+def system_prompt() -> str:
+    """The prompt selected by config.PROMPT_VERSION (1 = baseline, 2 = stricter citation rule)."""
+    return SYSTEM_PROMPT_V2 if getattr(config, "PROMPT_VERSION", 1) == 2 else SYSTEM_PROMPT_V1
+
+
+RETRY_NOTE = """
+
+Your previous answer was:
+{previous}
+
+It contains no valid citation tag. Rewrite the answer using only facts from the passages, and end EVERY sentence \
+and EVERY list item with the tag of its passage, copied exactly (for example [TS 24.501 §9.11.3.2])."""
 
 CITATION_RE = re.compile(r"\[\s*(TS\s*\d{2}\.\d{3})\s*§\s*([^\]]+)\]")
 
@@ -78,21 +114,37 @@ def answer(question: str, chunks: list[dict], run_config: dict | None = None, ll
         return result
 
     user = f"Passages:\n\n{build_context(chunks)}\n\nQuestion: {question}"
-    text = llm_fn(SYSTEM_PROMPT, user).strip()
+    prompt = system_prompt()
+    text = llm_fn(prompt, user).strip()
 
+    result["config"] = {**result["config"], "prompt_version": getattr(config, "PROMPT_VERSION", 1),
+                        "citation_retry": bool(getattr(config, "CITATION_RETRY", False))}
     if is_refusal(text):
         return result
 
     first_chunk = {}                                 # (spec, section) -> best-ranked chunk_id in context
     for c in chunks:
         first_chunk.setdefault((c["spec"], c["section"]), c["chunk_id"])
-    for spec, sec in extract_citations(text):
-        if (spec, sec) in first_chunk:
-            result["citations"].append({"spec": spec, "section": sec, "chunk_id": first_chunk[(spec, sec)]})
-        else:
-            result["invalid_citations"].append({"spec": spec, "section": sec})
-            log.warning("answer cites %s §%s which was not in the context", spec, sec)
-    if not result["citations"]:
+
+    def check(reply: str) -> tuple[list, list]:
+        valid, invalid = [], []
+        for spec, sec in extract_citations(reply):
+            if (spec, sec) in first_chunk:
+                valid.append({"spec": spec, "section": sec, "chunk_id": first_chunk[(spec, sec)]})
+            else:
+                invalid.append({"spec": spec, "section": sec})
+                log.warning("answer cites %s §%s which was not in the context", spec, sec)
+        return valid, invalid
+
+    valid, invalid = check(text)
+    if not valid and getattr(config, "CITATION_RETRY", False):      # one retry, only when no tag is usable
+        retry_text = llm_fn(prompt, user + RETRY_NOTE.format(previous=text)).strip()
+        if not is_refusal(retry_text):
+            retry_valid, retry_invalid = check(retry_text)
+            if retry_valid:
+                text, valid, invalid = retry_text, retry_valid, retry_invalid
+                result["config"]["retried"] = True
+    if not valid:
         log.warning("answer has no valid citation: %r", text[:80])
-    result.update(answer=text, refused=False)
+    result.update(answer=text, refused=False, citations=valid, invalid_citations=invalid)
     return result

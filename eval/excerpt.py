@@ -34,6 +34,18 @@ def excerpt(spec: str, section: str, start: int, end: int) -> str:
     return "\n".join(block_text(b) for b in blocks[start:end + 1])
 
 
+def grep_section(spec: str, section: str, keyword: str) -> str:
+    """Only the lines of a section that contain `keyword` (paragraphs, and table ROWS), verbatim.
+    Useful for one row of a big timer table."""
+    lines = []
+    for b in load_section(spec, section)["blocks"]:
+        if b["type"] == "table":
+            lines += [" | ".join(r) for r in b["rows"] if any(keyword in c for c in r)]
+        elif keyword in (b.get("text") or b.get("caption", "")):
+            lines.append(b.get("text") or b.get("caption", ""))
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
     spec, section = sys.argv[1], sys.argv[2]
     blocks = load_section(spec, section)["blocks"]

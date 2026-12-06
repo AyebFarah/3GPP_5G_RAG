@@ -1,0 +1,6 @@
+config,hybrid,rerank,routing,k,faithfulness,answer_correctness,citation_correctness,refusal_accuracy,n_questions,false_refusal_rate,n_answerable,n_out_of_corpus,judge_failures
+vector_only,False,False,False,5,,,0.609,1.0,29,0.115,26,3,0
+full_no_hybrid,False,True,True,5,,,0.577,1.0,29,0.0,26,3,0
+full_no_rerank,True,False,True,5,,,0.577,1.0,29,0.0,26,3,0
+full_no_routing,True,True,False,5,,,0.692,1.0,29,0.0,26,3,0
+full,True,True,True,5,,,0.635,1.0,29,0.0,26,3,0

@@ -1,0 +1,145 @@
+{"config": "vector_only", "id": "S24-01", "type": "simple", "refused": true, "false_refusal": true, "answer_correctness": 0.0}
+{"config": "vector_only", "id": "S24-02", "type": "simple", "refused": true, "false_refusal": true, "answer_correctness": 0.0}
+{"config": "vector_only", "id": "S24-03", "type": "simple", "refused": true, "false_refusal": true, "answer_correctness": 0.0}
+{"config": "vector_only", "id": "S24-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S24-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S24-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S24-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S24-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S24-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S24-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "S23-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "S23-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "S23-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "S23-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "X-01", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "X-02", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "X-03", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "X-04", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "vector_only", "id": "X-05", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "X-06", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "vector_only", "id": "O-01", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "vector_only", "id": "O-02", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "vector_only", "id": "O-03", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_hybrid", "id": "S24-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "S24-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "S24-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S24-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S24-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.5}
+{"config": "full_no_hybrid", "id": "S24-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S24-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S24-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S24-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S24-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "S23-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "S23-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "S23-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "S23-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "X-01", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "X-02", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "X-03", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "X-04", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_hybrid", "id": "X-05", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.5}
+{"config": "full_no_hybrid", "id": "X-06", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_hybrid", "id": "O-01", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_hybrid", "id": "O-02", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_hybrid", "id": "O-03", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_rerank", "id": "S24-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S24-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "S24-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "S23-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "S23-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S23-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "S23-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S23-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "S23-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S23-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S23-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S23-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "S23-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "X-01", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "X-02", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "X-03", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "X-04", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "X-05", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_rerank", "id": "X-06", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_rerank", "id": "O-01", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_rerank", "id": "O-02", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_rerank", "id": "O-03", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_routing", "id": "S24-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "S24-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S24-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "S23-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "S23-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "S23-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "S23-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "X-01", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "X-02", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "X-03", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "X-04", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "X-05", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full_no_routing", "id": "X-06", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full_no_routing", "id": "O-01", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_routing", "id": "O-02", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full_no_routing", "id": "O-03", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full", "id": "S24-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "S24-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "S24-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S24-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S23-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S23-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "S23-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S23-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S23-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "S23-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "S23-07", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.5}
+{"config": "full", "id": "S23-08", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S23-09", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "S23-10", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "X-01", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "X-02", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "X-03", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "X-04", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "X-05", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "X-06", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "O-01", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full", "id": "O-02", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
+{"config": "full", "id": "O-03", "type": "out_of_corpus", "refused": true, "refusal_ok": true}
