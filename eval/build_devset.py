@@ -19,10 +19,44 @@ S23, S24 = "TS 23.501", "TS 24.501"
 #   ("grep", spec, section, "T3580")             only the lines / table rows containing the keyword
 # For an out-of-corpus question use  "refuse": True  and  "expected": [].
 QUESTIONS = [
-    {"id": "D-01", "question": "How is the 5G-GUTI structured?", "type": "simple",
-     "expected": [(S23, "5.9.4")],
-     "reference": [(S23, "5.9.4", 1, 7)],
-     "notes": "5G-GUTI and GUAMI structure."},
+    {"id": "D-01", "question": "What functionality does the Policy Control Function (PCF) include?", "type": "simple",
+     "expected": [(S23, "6.2.4")],
+     "reference": [(S23, "6.2.4", 0, 4)],
+     "notes": "List-type answer (4 items)."},
+    {"id": "D-02", "question": "Which functionalities can the Network Data Analytics Function (NWDAF) support?",
+     "type": "simple",
+     "expected": [(S23, "6.2.18")],
+     "reference": [(S23, "6.2.18", 0, 14)],
+     "notes": "List-type answer (14 items)."},
+    {"id": "D-03", "question": "Which 5GMM causes are related to invalid messages?", "type": "simple",
+     "expected": [(S24, "A.4")],
+     "reference": [("grep", S24, "A.4", "Cause #")],
+     "notes": "List-type answer: the 8 cause headings of Annex A.4."},
+    {"id": "D-04", "question": "What is the value of timer T3580, and what starts and stops it?", "type": "simple",
+     "expected": [(S24, "10.3")],
+     "reference": [("grep", S24, "10.3", "T3580")],
+     "notes": "One row of table 10.3.1 (5GSM timers, UE side)."},
+    {"id": "D-05", "question": "For a PDU session of SSC mode 1, what happens to the PDU Session Anchor when the UE moves?",
+     "type": "simple",
+     "expected": [(S23, "5.6.9.2.1")],
+     "reference": [(S23, "5.6.9.2.1", 0, 1)],
+     "notes": ""},
+    {"id": "D-06", "question": "When does the UE choose the substate 5GMM-REGISTERED.LIMITED-SERVICE?", "type": "simple",
+     "expected": [(S24, "5.1.3.2.1.4.5")],
+     "reference": [(S24, "5.1.3.2.1.4.5", 0, 0)],
+     "notes": ""},
+    {"id": "D-07", "question": "Who decides whether MICO mode is allowed for a UE, and how does the UE know that the "
+                               "network accepted its MICO mode request?",
+     "type": "cross",
+     "expected": [(S23, "5.4.1.3"), (S24, "5.3.6")],
+     "reference": [(S23, "5.4.1.3", 0, 0), (S24, "5.3.6", 5, 5)],
+     "notes": "TS 23.501: the AMF decides; TS 24.501: the MICO indication IE in the registration accept."},
+    {"id": "D-08", "question": "What is the maximum output power of a power class 3 NR UE, in dBm?",
+     "type": "out_of_corpus",
+     "expected": [], "refuse": True,
+     "notes": "verified absent: 'dBm', 'maximum output power', 'output power', 'transmit power', 'EIRP' = 0 hits "
+              "in both specs; 'power class' = 1 hit (TS 23.501 5.4.4.1, only as an example of UE radio "
+              "capability, no value)."},
 
     # --- copy this template for each new question, then fill every <...> ---------------------------
     # {"id": "D-02", "question": "<question in English>", "type": "simple",
