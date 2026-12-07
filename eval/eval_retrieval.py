@@ -29,6 +29,10 @@ CONFIGS = [
     {"config": "full_hard_routing", **FULL, "routing_mode": "hard"},
     {"config": "full_no_rerank", **FULL, "rerank": False},
     {"config": "full_no_diverse", **FULL, "diverse": False},
+    {"config": "full_no_identifier_pool", **FULL, "overrides": {"IDENTIFIER_POOL": 0}},
+    {"config": "full_no_table_keyed", **FULL, "overrides": {"TABLE_KEYED": False}},
+    {"config": "full_previous", **FULL,
+     "overrides": {"CANDIDATES": 50, "RERANK_CANDIDATES": 30, "IDENTIFIER_POOL": 0, "TABLE_KEYED": False}},
 ]
 
 RetrieveFn = Callable[..., list[dict]]
@@ -58,11 +62,20 @@ def all_specs_found(results: list[dict], expected: list[dict]) -> bool:
 
 def evaluate_config(questions: list[dict], retrieve_fn: RetrieveFn, cfg: dict, ks=config.EVAL_KS,
                     top_k: int = config.TOP_K) -> tuple[dict, list[dict]]:
-    """Run every question with one configuration; return the summary row and per-question details."""
+    """Run every question with one configuration; return the summary row and per-question details.
+    cfg["overrides"] temporarily replaces config settings (e.g. {"TABLE_KEYED": False}) for this run."""
+    overrides = cfg.get("overrides", {})
+    saved = {name: getattr(config, name) for name in overrides}
     details = []
     for q in questions:
         start = time.perf_counter()
-        results = retrieve_fn(q["question"], max(ks), **{f: cfg[f] for f in FLAGS})
+        for name, value in overrides.items():
+            setattr(config, name, value)
+        try:
+            results = retrieve_fn(q["question"], max(ks), **{f: cfg[f] for f in FLAGS})
+        finally:
+            for name, value in saved.items():
+                setattr(config, name, value)
         seconds = time.perf_counter() - start
         rank = first_hit_rank(results, q["expected"])
         multi_spec = len({e["spec"] for e in q["expected"]}) > 1
@@ -79,6 +92,7 @@ def evaluate_config(questions: list[dict], retrieve_fn: RetrieveFn, cfg: dict, k
 
     n = len(details)
     row = {key: cfg[key] for key in ("config", *FLAGS)}
+    row["overrides"] = " ".join(f"{k}={v}" for k, v in overrides.items())
     for k in ks:
         row[f"recall@{k}"] = round(sum(d["first_hit_rank"] is not None and d["first_hit_rank"] <= k for d in details) / n, 3)
     row["mrr"] = round(sum(1 / d["first_hit_rank"] for d in details if d["first_hit_rank"]) / n, 3)
@@ -109,7 +123,7 @@ def write_results(rows: list[dict], details: list[dict], out_dir: Path) -> None:
 
 def print_table(rows: list[dict]) -> None:
     """Print the summary as a table."""
-    cols = [c for c in rows[0] if c not in FLAGS]
+    cols = [c for c in rows[0] if c not in FLAGS and c != "overrides"]
     print(" | ".join(f"{c:>15}" if i == 0 else f"{c:>11}" for i, c in enumerate(cols)))
     for row in rows:
         print(" | ".join(f"{row[c]!s:>15}" if i == 0 else f"{row[c]!s:>11}" for i, c in enumerate(cols)))
