@@ -68,7 +68,7 @@ def table_rows(tbl: ET.Element) -> list[list[str]]:
                 paragraph_text(p).strip()
                 for p in tc.iter(f"{W}p")
             ]
-            cells.append(" ".join(line for line in lines if line))
+            cells.append(" / ".join(line for line in lines if line))   # keep the cell's line breaks visible
 
         rows.append(cells)
 

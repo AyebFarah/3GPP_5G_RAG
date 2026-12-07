@@ -224,7 +224,7 @@ class Retriever:
                 pool = self.add_identifier_chunks(
                     question, candidates, config.RERANK_CANDIDATES, config.IDENTIFIER_POOL)
                 pool = self.focus_tables(question, pool)
-                key = (question, tuple(c["chunk_id"] for c in pool))
+                key = (question, tuple((c["chunk_id"], c.get("rerank_text")) for c in pool))
                 if key not in self.rerank_cache:
                     self.rerank_cache[key] = reranker(question, pool, len(pool))
                 candidates = [{**c, "score": float(c["rerank_score"])} for c in self.rerank_cache[key]]

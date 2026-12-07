@@ -96,3 +96,11 @@ def test_parser_rules():
         block.get("text")
         for block in secs["5.2"]["blocks"]
     ]
+
+
+def test_cell_lines_stay_separated():
+    from src.rag.parsing import table_rows
+    import xml.etree.ElementTree as ET
+    cell = p("16s") + p("In WB-N1/CE mode, 24s") + p("NOTE 7")
+    tbl_el = ET.fromstring(f"<w:tbl {NS}><w:tr><w:tc>{cell}</w:tc></w:tr></w:tbl>")
+    assert table_rows(tbl_el) == [["16s / In WB-N1/CE mode, 24s / NOTE 7"]]

@@ -62,3 +62,17 @@ def test_both_specs_metric_ignores_single_spec_questions():
     row, details = evaluate_config(questions, fake_retrieve, CFG, ks=(1, 3), top_k=2)
     assert row["both_specs@2"] == 1.0
     assert details[0]["all_specs_top_k"] is None
+
+
+def test_overrides_apply_only_during_the_run():
+    from src.rag import config
+    before = config.TOP_K
+    seen = []
+
+    def fake_retrieve(question, k, **flags):
+        seen.append(config.TOP_K)
+        return [chunk("TS 24.501", "5.5.1.2", 1)]
+
+    questions = [{"id": "a", "type": "simple", "question": "q", "expected": EXPECTED}]
+    row, _ = evaluate_config(questions, fake_retrieve, {**CFG, "overrides": {"TOP_K": 99}}, ks=(1,))
+    assert seen == [99] and config.TOP_K == before and row["overrides"] == "TOP_K=99"
