@@ -13,6 +13,7 @@ import logging
 import re
 
 from src.rag import config, llm
+from src.rag.retrieval import key_table_text, query_identifiers
 
 log = logging.getLogger(__name__)
 
@@ -74,11 +75,16 @@ def passage_tag(chunk: dict) -> str:
     return f"[{chunk['spec']} §{chunk['section']}]"
 
 
-def build_context(chunks: list[dict]) -> str:
-    """Numbered passages; each starts with the tag the LLM must copy when citing."""
+def build_context(chunks: list[dict], question: str | None = None) -> str:
+    """Numbered passages; each starts with the tag the LLM must copy when citing.
+    Table chunks are shown as 'HEADER: value' rows (only the rows matching the question's identifiers)."""
+    ids = query_identifiers(question) if question else []
     parts = []
     for i, c in enumerate(chunks, start=1):
-        body = c["text"].split("\n", 1)[-1] if c["text"].startswith("[") else c["text"]
+        text = c["text"]
+        if c.get("type") == "table":
+            text = (key_table_text(text, ids) if ids else None) or key_table_text(text) or text
+        body = text.split("\n", 1)[-1] if text.startswith("[") else text
         parts.append(f"Passage {i} {passage_tag(c)} {c['title']}\n{body}")
     return "\n\n".join(parts)
 
@@ -113,7 +119,12 @@ def answer(question: str, chunks: list[dict], run_config: dict | None = None, ll
     if not chunks:                                   # nothing retrieved: no need to ask the LLM
         return result
 
-    user = f"Passages:\n\n{build_context(chunks)}\n\nQuestion: {question}"
+    user = f"Passages:\n\n{build_context(chunks, question)}\n\nQuestion: {question}"
+    if getattr(config, "CITATION_REMINDER", False):
+        user += ("\n\nAnswer in your own words in 1 to 4 short sentences. Do not copy the passage text or "
+                 "table rows. If the passage lists several items (causes, values, steps), list ALL of them: go through the numbered entries one by one, in order, and do not skip any. "
+                 "End every sentence with the tag of the passage it comes from, copied exactly "
+                 "from that passage's header.")
     prompt = system_prompt()
     text = llm_fn(prompt, user).strip()
 

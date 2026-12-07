@@ -41,11 +41,14 @@ BM25_K1 = 1.5
 BM25_B = 0.75
 
 # --- Retrieval -----------------------------------------------------------------
+IDENTIFIER_POOL = 20         # reranker slots reserved for chunks containing a rare identifier of the question (0 = off)
+IDENTIFIER_MAX_CHUNKS = 40   # identifier found in more chunks than this (5GMM, N11...) is too common to help
 TOP_K = 5                  # chunks returned by retrieve()
-CANDIDATES = 50            # chunks taken from each retriever
-RERANK_CANDIDATES = 30     # best fused chunks given to the reranker
+CANDIDATES = 100
+RERANK_CANDIDATES = 60
 RRF_K = 60                 # Reciprocal Rank Fusion constant
 MAX_PER_SECTION = 2        # max chunks of one section in the final top-k
+TABLE_KEYED = True
 ROUTING_MODE = "soft"      # "soft": boost the routed spec, "hard": search only the routed spec
 
 # --- Reranking -----------------------------------------------------------------
@@ -54,6 +57,8 @@ RERANKER_MAX_LENGTH = 512
 RERANKER_BATCH_SIZE = 16
 
 # --- Generation ----------------------------------------------------------------
+CITATION_REMINDER = True   # append a short answer-format reminder to the user message
+CITATION_RETRY = True      # one retry if the first answer has no valid citation tag
 LLM_PROVIDER = "ollama"
 LLM_MODEL = "qwen2.5:3b"
 OLLAMA_URL = "http://localhost:11434"

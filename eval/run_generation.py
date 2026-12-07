@@ -91,7 +91,13 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="only the first N questions")
     parser.add_argument("--testset", type=Path, default=config.TESTSET_FILE)
     parser.add_argument("--out-dir", type=Path, default=config.RESULTS_DIR / "answers")
+    parser.add_argument("--prompt-version", type=int, choices=(1, 2), help="override config.PROMPT_VERSION for this run")
+    parser.add_argument("--citation-retry", action="store_true", help="override config.CITATION_RETRY for this run")
     args = parser.parse_args()
+    if args.prompt_version:
+        config.PROMPT_VERSION = args.prompt_version
+    if args.citation_retry:
+        config.CITATION_RETRY = True
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     for noisy in ("httpx", "httpcore", "huggingface_hub", "sentence_transformers",
                   "src.rag.reranking", "src.rag.indexing"):       # keep the output readable

@@ -1,8 +1,8 @@
 config,hybrid,routing,routing_mode,rerank,diverse,recall@1,recall@3,recall@5,recall@10,mrr,both_specs@5,n_questions,avg_seconds
-vector_only,False,False,soft,False,False,0.462,0.654,0.769,0.885,0.587,0.0,26,0.425
-full,True,True,soft,True,True,0.615,0.846,0.962,0.962,0.753,0.0,26,20.553
-full_no_hybrid,False,True,soft,True,True,0.577,0.846,0.885,0.923,0.712,0.167,26,19.954
-full_no_routing,True,False,soft,True,True,0.654,0.846,0.962,0.962,0.772,0.0,26,10.854
-full_hard_routing,True,True,hard,True,True,0.615,0.846,0.962,0.962,0.753,0.0,26,9.178
-full_no_rerank,True,True,soft,False,True,0.423,0.692,0.731,0.808,0.572,0.0,26,0.143
-full_no_diverse,True,True,soft,True,False,0.615,0.846,0.962,0.962,0.753,0.0,26,0.138
+vector_only,False,False,soft,False,False,0.5,0.692,0.808,0.923,0.625,0.0,26,0.242
+full,True,True,soft,True,True,0.577,0.846,0.923,0.962,0.73,0.0,26,11.153
+full_no_hybrid,False,True,soft,True,True,0.577,0.885,0.962,0.962,0.744,0.0,26,10.858
+full_no_routing,True,False,soft,True,True,0.615,0.846,0.923,0.962,0.749,0.0,26,4.859
+full_hard_routing,True,True,hard,True,True,0.577,0.846,0.923,0.962,0.73,0.0,26,5.035
+full_no_rerank,True,True,soft,False,True,0.462,0.731,0.769,0.846,0.609,0.167,26,0.007
+full_no_diverse,True,True,soft,True,False,0.577,0.846,0.923,0.962,0.73,0.0,26,0.007

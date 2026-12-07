@@ -11,7 +11,7 @@ import logging
 import pickle
 from collections.abc import Callable
 from pathlib import Path
-
+import re
 import numpy as np
 
 from src.rag import config
@@ -65,6 +65,23 @@ def cap_per_section(chunks: list[dict], max_per_section: int = config.MAX_PER_SE
             kept.append(c)
     return kept
 
+def query_identifiers(question: str) -> list[str]:
+    """Tokens of the question that mix letters and digits (t3580, n11, 5gmm), as BM25 sees them."""
+    found: list[str] = []
+    for tok in tokenize(question):
+        if tok not in found and re.search(r"\d", tok) and re.search(r"[a-z]", tok):
+            found.append(tok)
+    return found
+
+def focus_table_text(text: str, identifiers: list[str]) -> str | None:
+    """Header block (tag, caption, header row) + only the rows containing an identifier. None if no row matches."""
+    lines = text.split("\n")
+    head, body = lines[:3], lines[3:]
+    wanted = set(identifiers)
+    rows = [l for l in body if wanted & set(tokenize(l))]
+    if rows or any(wanted & set(tokenize(l)) for l in head[1:]):
+        return "\n".join(head + rows)
+    return None
 
 # --- Retriever ------------------------------------------------------------------
 
@@ -92,6 +109,7 @@ class Retriever:
         self.rerank_cache: dict[tuple, list[dict]] = {}
         self._qvec: dict[str, np.ndarray] = {}
         self._bm25_scores: dict[str, np.ndarray] = {}
+        self._term_chunks: dict[str, list[int]] = {}
 
 
     def warn_once(self, key: str, message: str) -> None:
@@ -131,6 +149,46 @@ class Retriever:
             return None
         specs = [s for s in router(question) if s in config.SPECS]
         return specs or None
+    def chunks_with_term(self, term: str) -> list[int]:
+        """Positions of the chunks whose BM25 tokens contain `term` exactly (uses the existing index)."""
+        if term not in self._term_chunks:
+            self._term_chunks[term] = [i for i, tf in enumerate(self.bm25.doc_freqs) if term in tf]
+        return self._term_chunks[term]
+
+    def identifier_matches(self, question: str) -> list[str]:
+        """chunk_ids containing the question's rare identifiers (all of them if possible, else any)."""
+        sets = []
+        for term in query_identifiers(question):
+            positions = self.chunks_with_term(term)
+            if 0 < len(positions) <= config.IDENTIFIER_MAX_CHUNKS:
+                sets.append(set(positions))
+        if not sets:
+            return []
+        chosen = set.intersection(*sets) or set.union(*sets)
+        return [self.chunks[i]["chunk_id"] for i in chosen]
+
+    def add_identifier_chunks(self, question: str, candidates: list[dict],
+                              pool_size: int, quota: int) -> list[dict]:
+        """Reranker pool of `pool_size` chunks: up to `quota` chunks containing a rare identifier
+        (one per section first, then by fusion order), completed with the best fused candidates."""
+        matched_ids = self.identifier_matches(question)
+        if quota <= 0 or not matched_ids:
+            return candidates[:pool_size]
+        position = {c["chunk_id"]: i for i, c in enumerate(candidates)}
+        matched = sorted((self.by_id[cid] for cid in matched_ids),
+                         key=lambda c: position.get(c["chunk_id"], len(candidates)))
+        tables = [c for c in matched if c["type"] == "table"]       # an identifier in a table row is a definition
+        others = [c for c in matched if c["type"] != "table"]
+        ordered = tables + cap_per_section(others, 1)               # then one chunk per section
+        taken = {c["chunk_id"] for c in ordered}
+        ordered += [c for c in others if c["chunk_id"] not in taken]
+        forced = []
+        for c in ordered[:quota]:
+            i = position.get(c["chunk_id"])
+            forced.append({**c, "score": candidates[i]["score"] if i is not None else 0.0})
+        forced_ids = {c["chunk_id"] for c in forced}
+        rest = [c for c in candidates if c["chunk_id"] not in forced_ids]
+        return (forced + rest)[:pool_size]
 
     def retrieve(
         self, question: str, k: int = config.TOP_K, *,
@@ -163,7 +221,9 @@ class Retriever:
             if reranker is None:
                 self.warn_once("rerank", "no src.rag.reranking module: reranking skipped")
             else:
-                pool = candidates[:config.RERANK_CANDIDATES]
+                pool = self.add_identifier_chunks(
+                    question, candidates, config.RERANK_CANDIDATES, config.IDENTIFIER_POOL)
+                pool = self.focus_tables(question, pool)
                 key = (question, tuple(c["chunk_id"] for c in pool))
                 if key not in self.rerank_cache:
                     self.rerank_cache[key] = reranker(question, pool, len(pool))
@@ -172,6 +232,52 @@ class Retriever:
         if diverse:
             candidates = cap_per_section(candidates)
         return [{**c, "rank": i} for i, c in enumerate(candidates[:k], start=1)]
+
+    def focus_tables(self, question: str, pool: list[dict]) -> list[dict]:
+        """Give table chunks a `rerank_text` (reranker input only; `text` stays untouched)."""
+        identifiers = query_identifiers(question)
+        out = []
+        for c in pool:
+            if c["type"] == "table":
+                new = None
+                if getattr(config, "TABLE_KEYED", True):
+                    new = (key_table_text(c["text"], identifiers) if identifiers else None) \
+                        or key_table_text(c["text"])
+                if new is None and identifiers:
+                    new = focus_table_text(c["text"], identifiers)
+                if new:
+                    c = {**c, "rerank_text": new}
+            out.append(c)
+        return out
+
+def key_table_text(text: str, identifiers: list[str] | None = None) -> str | None:
+    """Rewrite a table chunk as 'HEADER: value; HEADER: value' per row (query-time only).
+
+    Layout of a table chunk: tag line, optional caption, header row, data rows (cells joined by ' | ').
+    The header is the first line containing ' | '. Rows whose cell count differs from the header
+    (merged cells, odd tables) are kept unchanged. With identifiers, only the matching rows are kept.
+    Returns None if the chunk has no usable header + row structure.
+    """
+    lines = text.split("\n")
+    pipe = [i for i, l in enumerate(lines) if " | " in l]
+    if len(pipe) < 2:
+        return None
+    h = pipe[0]
+    header = [c.strip() for c in lines[h].split(" | ")]
+    if len(header) < 2:
+        return None
+    wanted = set(identifiers or [])
+    out, keyed = [], 0
+    for line in lines[h + 1:]:
+        if wanted and not (wanted & set(tokenize(line))):
+            continue
+        cells = [c.strip() for c in line.split(" | ")]
+        if " | " in line and len(cells) == len(header):
+            out.append("; ".join(f"{k}: {v}" for k, v in zip(header, cells) if v))
+            keyed += 1
+        else:
+            out.append(line)
+    return "\n".join(lines[:h] + out) if keyed else None
 
 
 _default: Retriever | None = None

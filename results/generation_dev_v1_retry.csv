@@ -1,0 +1,2 @@
+config,hybrid,rerank,routing,k,faithfulness,answer_correctness,citation_correctness,refusal_accuracy,n_questions,false_refusal_rate,n_answerable,n_out_of_corpus,judge_failures
+full,True,True,True,5,,,0.667,1.0,8,0.143,7,1,0
