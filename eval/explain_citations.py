@@ -41,13 +41,20 @@ def classify(q: dict, row: dict, chunk_index: dict, section_hit) -> dict:
 def main() -> None:
     from eval.eval_generation import section_hit
     from src.rag import config
-    name = sys.argv[1] if len(sys.argv) > 1 else "full"
-    questions = {q["id"]: q for q in json.load(open(config.TESTSET_FILE, encoding="utf-8"))}
+    import argparse
+    from pathlib import Path
+    ap = argparse.ArgumentParser()
+    ap.add_argument("config", nargs="?", default="full")
+    ap.add_argument("--answers-dir", type=Path, default=config.RESULTS_DIR / "answers")
+    ap.add_argument("--testset", type=Path, default=config.TESTSET_FILE)
+    args = ap.parse_args()
+    name = args.config
+    questions = {q["id"]: q for q in json.load(open(args.testset, encoding="utf-8"))}
     chunk_index = {}
     for line in open(config.CHUNKS_FILE, encoding="utf-8"):
         c = json.loads(line)
         chunk_index[c["chunk_id"]] = (c["spec"], c["section"])
-    rows = [json.loads(l) for l in open(config.RESULTS_DIR / "answers" / f"{name}.jsonl", encoding="utf-8")]
+    rows = [json.loads(l) for l in open(args.answers_dir / f"{name}.jsonl", encoding="utf-8")]
     results = [classify(questions[r["id"]], r, chunk_index, section_hit) for r in rows
                if "error" not in r and not r["refused"] and questions[r["id"]]["type"] != "out_of_corpus"]
     print(collections.Counter(r["kind"] for r in results), "\n")

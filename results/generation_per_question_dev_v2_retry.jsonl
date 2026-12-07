@@ -1,0 +1,8 @@
+{"config": "full", "id": "D-01", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "D-02", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "D-03", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "D-04", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "D-05", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "D-06", "type": "simple", "refused": false, "false_refusal": false, "citation_correctness": 0.0}
+{"config": "full", "id": "D-07", "type": "cross", "refused": false, "false_refusal": false, "citation_correctness": 1.0}
+{"config": "full", "id": "D-08", "type": "out_of_corpus", "refused": true, "refusal_ok": true}

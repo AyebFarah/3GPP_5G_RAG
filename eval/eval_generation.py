@@ -155,9 +155,12 @@ def main() -> None:
     ap.add_argument("--judge-provider", default=None)
     ap.add_argument("--judge-model", default=None)
     ap.add_argument("--export-review", type=int, metavar="N")
+    ap.add_argument("--testset", type=Path, default=config.TESTSET_FILE, help="e.g. eval/generation_devset.json")
+    ap.add_argument("--tag", default="", help="suffix for the output files, e.g. dev_v1 -> generation_dev_v1.csv")
     args = ap.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
 
-    questions = {q["id"]: q for q in json.load(open(config.TESTSET_FILE, encoding="utf-8"))}
+    questions = {q["id"]: q for q in json.load(open(args.testset, encoding="utf-8"))}
     chunks_by_id = {}
     ask = None
     if args.judge:
@@ -173,18 +176,18 @@ def main() -> None:
             continue
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         if args.export_review and name == "full":
-            export_review(rows, questions, args.export_review, config.RESULTS_DIR / "manual_review.csv")
+            export_review(rows, questions, args.export_review, config.RESULTS_DIR / f"manual_review{suffix}.csv")
         scored = [score_row(questions[r["id"]], r, chunks_by_id, ask) for r in rows if r["id"] in questions]
         per_question += [{"config": name, **s} for s in scored]
         k = next((r["config"]["k"] for r in rows if r.get("config")), config.TOP_K)
         table.append(aggregate(name, CONFIGS[name], k, scored, args.judge))
 
     config.RESULTS_DIR.mkdir(exist_ok=True)
-    with open(config.RESULTS_DIR / "generation.csv", "w", newline="", encoding="utf-8") as f:
+    with open(config.RESULTS_DIR / f"generation{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, PLAN_COLUMNS + EXTRA_COLUMNS)
         w.writeheader()
         w.writerows(table)
-    with open(config.RESULTS_DIR / "generation_per_question.jsonl", "w", encoding="utf-8") as f:
+    with open(config.RESULTS_DIR / f"generation_per_question{suffix}.jsonl", "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in per_question)
     for row in table:
         print({k: row[k] for k in ("config", "faithfulness", "answer_correctness", "citation_correctness",

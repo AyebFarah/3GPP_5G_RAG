@@ -36,11 +36,12 @@ def rerank(question: str, chunks: list[dict], top_n: int, model=None) -> list[di
     if not chunks:
         return []
     model = model or get_model()
-    pairs = [(question, c["text"]) for c in chunks]
+    pairs = [(question, c.get("rerank_text") or c["text"]) for c in chunks]
     scores = model.predict(pairs, batch_size=config.RERANKER_BATCH_SIZE, show_progress_bar=False) \
         if hasattr(model, "config") else model.predict(pairs)
     ranked = sorted(zip(chunks, scores), key=lambda cs: float(cs[1]), reverse=True)
-    return [{**c, "rerank_score": float(s)} for c, s in ranked[:top_n]]
+    return [{**{k: v for k, v in c.items() if k != "rerank_text"}, "rerank_score": float(s)}
+            for c, s in ranked[:top_n]]
 
 
 if __name__ == "__main__":
