@@ -1,15 +1,105 @@
 [
   {
     "id": "D-01",
-    "question": "How is the 5G-GUTI structured?",
+    "question": "What functionality does the Policy Control Function (PCF) include?",
     "type": "simple",
     "expected": [
       {
         "spec": "TS 23.501",
-        "section": "5.9.4"
+        "section": "6.2.4"
       }
     ],
-    "reference_answer": "The 5G-GUTI shall be structured as:\n<5G-GUTI> := <GUAMI> <5G-TMSI>\nwhere GUAMI identifies one or more AMF(s).\nWhen the GUAMI identifies only one AMF, the 5G-TMSI identifies the UE uniquely within the AMF. However, when AMF assigns a 5G-GUTI to the UE with a GUAMI value used by more than one AMF, the AMF shall ensure that the 5G-TMSI value used within the assigned 5G-GUTI is not already in use by the other AMF(s) sharing that GUAMI value.\nThe Globally Unique AMF ID (GUAMI) shall be structured as:\n<GUAMI> := <MCC> <MNC> <AMF Region ID> <AMF Set ID> <AMF Pointer>\nwhere AMF Region ID identifies the region, AMF Set ID uniquely identifies the AMF Set within the AMF Region and AMF Pointer identifies one or more AMFs within the AMF Set.",
-    "notes": "5G-GUTI and GUAMI structure."
+    "reference_answer": "The Policy Control Function (PCF) includes the following functionality:\n-\tSupports unified policy framework to govern network behaviour.\n-\tProvides policy rules to Control Plane function(s) to enforce them.\n-\tAccesses subscription information relevant for policy decisions in a Unified Data Repository (UDR).\n-\tSupport PDU Set based handling as defined in clause 5.37.5.",
+    "notes": "List-type answer (4 items)."
+  },
+  {
+    "id": "D-02",
+    "question": "Which functionalities can the Network Data Analytics Function (NWDAF) support?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 23.501",
+        "section": "6.2.18"
+      }
+    ],
+    "reference_answer": "The Network Data Analytics Function (NWDAF) includes one or more of the following functionalities:\n-\tSupport data collection from NFs and AFs;\n-\tSupport data collection from OAM;\n-\tSupport retrieval of information from data repositories (e.g. UDR via UDM for subscriber-related information or via NEF(PFDF) for PFD information);\n-\tSupport data collection of location information from LCS system;\n-\tNWDAF service registration and metadata exposure to NFs and AFs;\n-\tSupport analytics information provisioning to NFs and AFs;\n-\tSupport analytics collection from MDAF;\n-\tSupport Machine Learning (ML) model training and provisioning to NWDAF containing AnLF or NWDAF containing MTLF;\n-\tSupport ML Model storage to and retrieval from ADRF;\n-\tSupport bulked data related to Analytics ID(s) provisioning for NFs;\n-\tSupport accuracy information about Analytics IDs provisioning for NFs;\n-\tSupport accuracy information or accuracy degradation about ML model provisioning for NFs;\n-\tSupport roaming exchange capability to exchange data and analytics between PLMNs;\n-\tSupport Federated Learning (FL) to train an ML model among multiple NWDAFs (containing MTLF).",
+    "notes": "List-type answer (14 items)."
+  },
+  {
+    "id": "D-03",
+    "question": "Which 5GMM causes are related to invalid messages?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 24.501",
+        "section": "A.4"
+      }
+    ],
+    "reference_answer": "Cause #95 – Semantically incorrect message\nCause #96 – Invalid mandatory information\nCause #97 – Message type non-existent or not implemented\nCause #98 – Message type not compatible with protocol state\nCause #99 – Information element non-existent or not implemented\nCause #100 – Conditional IE error\nCause #101 – Message not compatible with protocol state\nCause #111 – Protocol error, unspecified",
+    "notes": "List-type answer: the 8 cause headings of Annex A.4."
+  },
+  {
+    "id": "D-04",
+    "question": "What is the value of timer T3580, and what starts and stops it?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 24.501",
+        "section": "10.3"
+      }
+    ],
+    "reference_answer": "T3580 NOTE 4 NOTE 5 | 16s In WB-N1/CE mode, 24s For access via a satellite NG-RAN cell, 21s NOTE 7 | PDU SESSION ACTIVE PENDING | Transmission of PDU SESSION ESTABLISHMENT REQUEST message | PDU SESSION ESTABLISHMENT ACCEPT message received or PDU SESSION ESTABLISHMENT REJECT message received or PDU SESSION ESTABLISHMENT REQUEST message received in a DL NAS TRANSPORT message with 5GMM cause #22, #28, #65. #67, #69, #90, #91 or #92 | Retransmission of PDU SESSION ESTABLISHMENT REQUEST message",
+    "notes": "One row of table 10.3.1 (5GSM timers, UE side)."
+  },
+  {
+    "id": "D-05",
+    "question": "For a PDU session of SSC mode 1, what happens to the PDU Session Anchor when the UE moves?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 23.501",
+        "section": "5.6.9.2.1"
+      }
+    ],
+    "reference_answer": "For a PDU Session of SSC mode 1, the UPF acting as PDU Session Anchor at the establishment of the PDU Session is maintained regardless of the access technology (e.g. Access Type and cells) a UE is successively using to access the network.\nIn the case of a PDU Session of IPv4 or IPv6 or IPv4v6 type, IP continuity is supported regardless of UE mobility events.",
+    "notes": ""
+  },
+  {
+    "id": "D-06",
+    "question": "When does the UE choose the substate 5GMM-REGISTERED.LIMITED-SERVICE?",
+    "type": "simple",
+    "expected": [
+      {
+        "spec": "TS 24.501",
+        "section": "5.1.3.2.1.4.5"
+      }
+    ],
+    "reference_answer": "The substate 5GMM-REGISTERED.LIMITED-SERVICE is chosen in the UE, if the cell the UE selected is known not to be able to provide normal service.",
+    "notes": ""
+  },
+  {
+    "id": "D-07",
+    "question": "Who decides whether MICO mode is allowed for a UE, and how does the UE know that the network accepted its MICO mode request?",
+    "type": "cross",
+    "expected": [
+      {
+        "spec": "TS 23.501",
+        "section": "5.4.1.3"
+      },
+      {
+        "spec": "TS 24.501",
+        "section": "5.3.6"
+      }
+    ],
+    "reference_answer": "A UE may indicate preference for MICO mode during Initial Registration or Mobility Registration Update procedure. The AMF, based on local configuration, Expected UE Behaviour and/or Network Configuration parameters if available from the UDM, UE indicated preferences, UE subscription information and network policies, or any combination of them, determines whether MICO mode is allowed for the UE and indicates it to the UE during Registration procedure. If NWDAF is deployed, the AMF may also use analytics on UE mobility and/or UE communication generated by NWDAF (see TS 23.288 [86]) to decide MICO mode parameters. If the UE does not indicate preference for MICO mode during Registration procedure, the AMF shall not activate MICO mode for this UE.\nIf the UE requests the use of MICO mode, the network can accept the use of MICO mode by providing a MICO indication when accepting the registration procedure. The UE may use MICO mode only if the network has provided the MICO indication IE during the last registration procedure. The UE may also request an active time value together with the MICO mode indication during the registration procedure. If the UE requests an active time by including an active time value, the UE may also include the Requested T3512 value IE to request a particular T3512 value to be allocated.",
+    "notes": "TS 23.501: the AMF decides; TS 24.501: the MICO indication IE in the registration accept."
+  },
+  {
+    "id": "D-08",
+    "question": "What is the maximum output power of a power class 3 NR UE, in dBm?",
+    "type": "out_of_corpus",
+    "expected": [],
+    "reference_answer": "I could not find this information in the documents.",
+    "notes": "verified absent: 'dBm', 'maximum output power', 'output power', 'transmit power', 'EIRP' = 0 hits in both specs; 'power class' = 1 hit (TS 23.501 5.4.4.1, only as an example of UE radio capability, no value)."
   }
 ]
