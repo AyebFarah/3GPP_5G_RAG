@@ -5,7 +5,7 @@ save to disk, then score the saved files as often as you like.
 
     python -m eval.run_generation --limit 3                 # smoke test: 3 questions, config "full"
     python -m eval.run_generation                           # all questions, config "full"
-    python -m eval.run_generation --configs all             # the 5 configurations of PROJECT_PLAN 7.5
+    python -m eval.run_generation --configs all             # the 5 configurations
     python -m eval.run_generation --ids S24-01 O-01         # only these questions
 
 Output: results/answers/<config>.jsonl  (one JSON line per question). Re-running resumes: questions
@@ -21,7 +21,7 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-CONFIGS = {          # PROJECT_PLAN 7.5
+CONFIGS = {
     "vector_only":     {"hybrid": False, "rerank": False, "routing": False},
     "full_no_hybrid":  {"hybrid": False, "rerank": True,  "routing": True},
     "full_no_rerank":  {"hybrid": True,  "rerank": False, "routing": True},

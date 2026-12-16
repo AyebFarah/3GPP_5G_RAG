@@ -10,7 +10,7 @@ Metrics (answers are never regenerated here):
   false_refusal_rate  answerable questions where it refused anyway.                       (automatic, extra column)
   citation_correctness for answered questions: correct citations / all citations (valid + invalid).
                       A citation is correct if its chunk was in the context AND its section is the expected
-                      section or a subsection of it (the hit rule of PROJECT_PLAN 7.5). It does NOT check that
+                      section or a subsection of it. It does NOT check that
                       the chunk supports the exact sentence: that needs the manual review.   (automatic)
   faithfulness        answered questions: judge says every statement is supported by the context.   (judge)
   answer_correctness  answerable questions: judge compares with reference_answer (1 / 0.5 / 0); a refusal = 0. (judge)

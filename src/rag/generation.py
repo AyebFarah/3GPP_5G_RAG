@@ -1,11 +1,11 @@
-"""Generation: prompt + LLM + citation check (contract: PROJECT_PLAN 5.5 / 5.6).
+"""Generation: prompt + LLM + citation check.
 
     answer(question, chunks) -> {"question", "answer", "refused", "citations", "context_chunk_ids",
                                  "model", "config", "invalid_citations"}
 
 The LLM is told to answer ONLY from the numbered passages, to cite them as [TS 24.501 §9.11.3.2],
 and otherwise to reply with the exact REFUSAL sentence. We then CHECK its work in code: every
-citation must point to a passage that was really in the context (trap #6 of BEFORE_WE_START).
+citation must point to a passage that was really in the context.
 """
 from __future__ import annotations
 
